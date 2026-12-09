@@ -77,6 +77,13 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 18px;
 @media print { .series { display: none; } .stage canvas, .stage .lbl { display: none; } .stage.live .fallback { display: flex; } figure, .claim { break-inside: avoid; } }
 </style>
 <style>code{overflow-wrap:anywhere}td,th{overflow-wrap:anywhere}details{margin:14px 0 20px;background:var(--panel);border-radius:6px;padding:10px 18px}details p,details li{font-size:16px}summary{font:600 15px/1.4 var(--display);cursor:pointer;color:var(--muted)}ol.alien li{margin:12px 0}.tag{font:600 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line-strong);color:var(--muted);margin-left:6px;white-space:nowrap}.tag.shown{border-color:var(--cp);color:var(--cp)}</style>
+<style id="anchor-links">
+[id]:target{background:#fff4d6;scroll-margin-top:16px}
+h2,h3,tr,li{scroll-margin-top:16px}
+.alink{opacity:0;margin-left:.4em;text-decoration:none;font-size:.8em;color:#9a6a2f;cursor:pointer;border:0;background:none}
+h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opacity:1}
+.alink.ok::after{content:" link copied";font-size:.75em}
+</style>
 </head>
 <body>
 <main>
@@ -101,118 +108,118 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 18px;
 <p class="summary"><b>In one sentence:</b> a controller is an agent file that is also a rapp frame, so the pipeline that makes and changes frames also makes and changes skills. <b>What follows:</b> the frame runs through one chat door, so history, replay, resume, sharing, tests and upgrades come with the form, not as features that we build.</p>
 
 <section class="short">
-  <h2>The short version</h2>
+  <h2 id="short">The short version</h2>
   <ul>
-    <li><b>The controller is a frame.</b> It is one agent file with one job. The pipeline creates it, runs it, changes it and seals each version, as it does with all frames in the series.</li>
-    <li><b>It is memory you can run.</b> Other systems keep work as notes, embeddings or logs. They must rebuild the work from that memory. A controller keeps the work as the work. To recall it, you call it.</li>
-    <li><b>The medium is the message.</b> The properties come from the form: a runnable file with a fingerprint, in a chain, reached only by chat. We did not write them as features.</li>
-    <li><b>What we get for free, others must earn.</b> This includes versioning, replay, resume, sharing, tests, provenance and upgrades. Section 3 names the piece that another stack must build for each one.</li>
-    <li><b>The habit that feeds it.</b> Write the controller first. Do a step by hand one time, then lock it as an action. Ask the controllers what exists. Repair a controller that fails. Do not go around it.</li>
+    <li id="short-the-controller-is-a-fram"><b>The controller is a frame.</b> It is one agent file with one job. The pipeline creates it, runs it, changes it and seals each version, as it does with all frames in the series.</li>
+    <li id="short-it-is-memory-you-can-run"><b>It is memory you can run.</b> Other systems keep work as notes, embeddings or logs. They must rebuild the work from that memory. A controller keeps the work as the work. To recall it, you call it.</li>
+    <li id="short-the-medium-is-the-messag"><b>The medium is the message.</b> The properties come from the form: a runnable file with a fingerprint, in a chain, reached only by chat. We did not write them as features.</li>
+    <li id="short-what-we-get-for-free-oth"><b>What we get for free, others must earn.</b> This includes versioning, replay, resume, sharing, tests, provenance and upgrades. Section 3 names the piece that another stack must build for each one.</li>
+    <li id="short-the-habit-that-feeds-it"><b>The habit that feeds it.</b> Write the controller first. Do a step by hand one time, then lock it as an action. Ask the controllers what exists. Repair a controller that fails. Do not go around it.</li>
   </ul>
 </section>
 
-<h2>1&nbsp;·&nbsp;Where the series stopped</h2>
+<h2 id="series">1&nbsp;·&nbsp;Where the series stopped</h2>
 <table>
 <tr><th>Part</th><th>What it gives this part</th></tr>
-<tr><td><a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a> <a href="#ref-1">[1]</a></td><td>The frame and the chain. Each frame has a number, a fingerprint and a link to the frame before it. You can only add frames. Each version of a controller is a frame.</td></tr>
-<tr><td><a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a> <a href="#ref-2">[2]</a></td><td>Steering. You can replay a chain and point it in a new direction. To change a controller is to steer a frame.</td></tr>
-<tr><td><a href="https://kody-w.github.io/thought-contracts/paper.html">Thought Contracts</a> <a href="#ref-3">[3]</a></td><td>Abilities are plain agent files. The runtime reads them again on each turn. Thus a new version of a controller is live on the next turn. Nothing restarts.</td></tr>
-<tr><td><a href="https://kody-w.github.io/shared-presents/paper.html">Working Sets</a> <a href="#ref-4">[4]</a></td><td>A check of a run looks at what ran, not at what the reply said. The tests of a controller are that check. The frame carries them.</td></tr>
+<tr id="series-frame-chains-1"><td><a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a> <a href="#ref-1">[1]</a></td><td>The frame and the chain. Each frame has a number, a fingerprint and a link to the frame before it. You can only add frames. Each version of a controller is a frame.</td></tr>
+<tr id="series-living-holograms-2"><td><a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a> <a href="#ref-2">[2]</a></td><td>Steering. You can replay a chain and point it in a new direction. To change a controller is to steer a frame.</td></tr>
+<tr id="series-thought-contracts-3"><td><a href="https://kody-w.github.io/thought-contracts/paper.html">Thought Contracts</a> <a href="#ref-3">[3]</a></td><td>Abilities are plain agent files. The runtime reads them again on each turn. Thus a new version of a controller is live on the next turn. Nothing restarts.</td></tr>
+<tr id="series-working-sets-4"><td><a href="https://kody-w.github.io/shared-presents/paper.html">Working Sets</a> <a href="#ref-4">[4]</a></td><td>A check of a run looks at what ran, not at what the reply said. The tests of a controller are that check. The frame carries them.</td></tr>
 </table>
 <p>In parts 1 to 4, a frame is the record of work that something else did. This part takes one small step. The thing that does the work is also a frame. This step changes all that comes after it.</p>
 
-<h2>2&nbsp;·&nbsp;The idea</h2>
+<h2 id="idea">2&nbsp;·&nbsp;The idea</h2>
 <p>This paper uses three terms. A <b>Brainstem</b> is a small local program. It receives a chat message, gives it to a language model, and runs the agent files that the model selects. An <b>agent file</b> is one file that gives a Brainstem one ability. A <b>controller</b> is an agent file with one job. It has named <b>actions</b> and the <b>tests</b> that each action must pass.</p>
 
-<h3>2.1 The controller is a rapp frame</h3>
+<h3 id="frame">2.1 The controller is a rapp frame</h3>
 <p>In this series, a frame is a unit that the pipeline creates, gives a fingerprint, and adds to a chain. Later, the pipeline can change it into a new frame. A controller agrees with this definition exactly. The pipeline creates a controller when a job first needs it. The pipeline changes it when someone learns a step, repairs a failure, or uses a newer model to improve it. Each version gets a fingerprint and goes into a chain. The pipeline did not change to carry controllers. It already carries frames.</p>
 
-<h3>2.2 Memory you can run</h3>
+<h3 id="runnable-memory">2.2 Memory you can run</h3>
 <p>Most AI memory keeps descriptions of work. Examples are a note, a summary, a vector of numbers or a log line. To use this memory, the system must find it, read it and rebuild the work from it. The rebuild can go wrong. A controller keeps the work itself. To remember how to do a job and to do the job are the same act: a call. The system does not forget by default. To recall a job, the system does not derive it again.</p>
 
-<h3>2.3 The medium is the message</h3>
+<h3 id="medium">2.3 The medium is the message</h3>
 <p>McLuhan said that the form of a message has more effect than its content <a href="#ref-5">[5]</a>. Here, the form is a runnable file with a fingerprint, in a chain, reached only by chat. Each property in the next section comes from that form. We did not write any of them as a feature. That is why they are free. We selected the medium, and the medium brought the properties.</p>
 
-<h3>2.4 The habit that feeds the pipeline</h3>
+<h3 id="habit">2.4 The habit that feeds the pipeline</h3>
 <ul>
-  <li><b>Write the controller first.</b> Its actions and tests are the intent. Fix them before the work starts.</li>
-  <li><b>Do a step by hand one time, then lock it.</b> A step done by hand is not complete until it is an action. The lock is a change to the frame, and the pipeline seals it.</li>
-  <li><b>Ask. Do not search.</b> To learn what exists, ask the controllers.</li>
-  <li><b>Repair. Do not replace.</b> When a controller fails, change it toward its tests. Do not go around it with a script. Keep its failures as records that a person can read.</li>
-  <li><b>Hold, seal, let go.</b> Hold a controller before you change it. If another AI holds it, work beside that AI in your own copy. Seal the new version. Then let go.</li>
+  <li id="idea-write-the-controller-fir"><b>Write the controller first.</b> Its actions and tests are the intent. Fix them before the work starts.</li>
+  <li id="idea-do-a-step-by-hand-one-ti"><b>Do a step by hand one time, then lock it.</b> A step done by hand is not complete until it is an action. The lock is a change to the frame, and the pipeline seals it.</li>
+  <li id="idea-ask-do-not-search-to-lea"><b>Ask. Do not search.</b> To learn what exists, ask the controllers.</li>
+  <li id="idea-repair-do-not-replace-wh"><b>Repair. Do not replace.</b> When a controller fails, change it toward its tests. Do not go around it with a script. Keep its failures as records that a person can read.</li>
+  <li id="idea-hold-seal-let-go-hold-a"><b>Hold, seal, let go.</b> Hold a controller before you change it. If another AI holds it, work beside that AI in your own copy. Seal the new version. Then let go.</li>
 </ul>
 
-<h2>3&nbsp;·&nbsp;What we get for free</h2>
+<h2 id="free">3&nbsp;·&nbsp;What we get for free</h2>
 <p>The table gives three things for each property. First, the property. Second, what the controller gets because it is a runnable frame. Third, the piece that a typical agent framework or AI memory product must build to get the same result.</p>
 <div class="tw"><table>
 <tr><th>Property</th><th>Free, because the controller is a runnable frame</th><th>What another stack must build</th></tr>
-<tr><td>Versioning and history</td><td>Each version is a frame in a chain <a href="#ref-1">[1]</a>.</td><td>A version table, migration scripts, and a history service for prompts and tools.</td></tr>
-<tr><td>Replay and audit</td><td>Replay the chain. A changed frame breaks the chain at that frame.</td><td>An audit log, a tracing system, and a link from each trace to the code that ran.</td></tr>
-<tr><td>Evolution as the normal path</td><td>A newer model changes the frame toward its tests. The upgrade is a new frame.</td><td>A fine-tuning or prompt-optimization pipeline, and a rollout and rollback system.</td></tr>
-<tr><td>Recall</td><td>Recall is a call. The memory is the work.</td><td>A vector store, retrieval, re-ranking, and a step that changes retrieved notes back into actions.</td></tr>
-<tr><td>Inventory</td><td>Ask the controllers what they own and what is sealed.</td><td>A plugin registry and a status dashboard that agree with reality.</td></tr>
-<tr><td>Portability</td><td>The only contract is chat. Thus the file runs in any Brainstem on any device.</td><td>An adapter for each host, an SDK, and a compatibility matrix.</td></tr>
-<tr><td>Sharing and catalog</td><td>A frame is a file. A catalog of files is a store.</td><td>A package format, a registry service, and a publishing flow.</td></tr>
-<tr><td>Testing</td><td>The frame carries its own tests. The tests are its intent.</td><td>A separate evaluation harness and a dataset kept beside the code.</td></tr>
-<tr><td>Provenance</td><td>A fingerprint names exactly what ran.</td><td>Signing, a software bill of materials, and a lookup from name to bytes.</td></tr>
-<tr><td>Resume</td><td>Results are frames. Skip a sealed result if its fingerprint did not change.</td><td>A state database and a workflow engine with checkpoints.</td></tr>
-<tr><td>Composition</td><td>A routine is a frame. Its steps are actions of other frames.</td><td>A workflow language and its runtime.</td></tr>
-<tr><td>Holding</td><td>Hold and let go are actions of a small coordinating controller.</td><td>A lock service and a scheduler.</td></tr>
-<tr><td>Healing</td><td>A failure is a record that drives the next change.</td><td>Error tracking, a triage process, and a person to close the loop.</td></tr>
+<tr id="free-versioning-and-history"><td>Versioning and history</td><td>Each version is a frame in a chain <a href="#ref-1">[1]</a>.</td><td>A version table, migration scripts, and a history service for prompts and tools.</td></tr>
+<tr id="free-replay-and-audit"><td>Replay and audit</td><td>Replay the chain. A changed frame breaks the chain at that frame.</td><td>An audit log, a tracing system, and a link from each trace to the code that ran.</td></tr>
+<tr id="free-evolution-as-the-normal-path"><td>Evolution as the normal path</td><td>A newer model changes the frame toward its tests. The upgrade is a new frame.</td><td>A fine-tuning or prompt-optimization pipeline, and a rollout and rollback system.</td></tr>
+<tr id="free-recall"><td>Recall</td><td>Recall is a call. The memory is the work.</td><td>A vector store, retrieval, re-ranking, and a step that changes retrieved notes back into actions.</td></tr>
+<tr id="free-inventory"><td>Inventory</td><td>Ask the controllers what they own and what is sealed.</td><td>A plugin registry and a status dashboard that agree with reality.</td></tr>
+<tr id="free-portability"><td>Portability</td><td>The only contract is chat. Thus the file runs in any Brainstem on any device.</td><td>An adapter for each host, an SDK, and a compatibility matrix.</td></tr>
+<tr id="free-sharing-and-catalog"><td>Sharing and catalog</td><td>A frame is a file. A catalog of files is a store.</td><td>A package format, a registry service, and a publishing flow.</td></tr>
+<tr id="free-testing"><td>Testing</td><td>The frame carries its own tests. The tests are its intent.</td><td>A separate evaluation harness and a dataset kept beside the code.</td></tr>
+<tr id="free-provenance"><td>Provenance</td><td>A fingerprint names exactly what ran.</td><td>Signing, a software bill of materials, and a lookup from name to bytes.</td></tr>
+<tr id="free-resume"><td>Resume</td><td>Results are frames. Skip a sealed result if its fingerprint did not change.</td><td>A state database and a workflow engine with checkpoints.</td></tr>
+<tr id="free-composition"><td>Composition</td><td>A routine is a frame. Its steps are actions of other frames.</td><td>A workflow language and its runtime.</td></tr>
+<tr id="free-holding"><td>Holding</td><td>Hold and let go are actions of a small coordinating controller.</td><td>A lock service and a scheduler.</td></tr>
+<tr id="free-healing"><td>Healing</td><td>A failure is a record that drives the next change.</td><td>Error tracking, a triage process, and a person to close the loop.</td></tr>
 </table></div>
 <p>This table has a limit. "Free" means that you do not build or run an extra system. It does not mean that there is no cost. You must still write the controller well and give it good tests. Each call goes through a model, and the model can miss.</p>
 
-<h2>4&nbsp;·&nbsp;Prior art, and the lesson each one paid for</h2>
+<h2 id="prior-art">4&nbsp;·&nbsp;Prior art, and the lesson each one paid for</h2>
 <table>
 <tr><th>Who</th><th>The lesson</th><th>Here</th></tr>
-<tr><td>McLuhan <a href="#ref-5">[5]</a></td><td>The medium has more effect than the content.</td><td>The form of the memory gives the properties.</td></tr>
-<tr><td>Lisp <a href="#ref-6">[6]</a></td><td>When code is data, programs can write and change programs.</td><td>The pipeline that changes frames can change skills.</td></tr>
-<tr><td>Smalltalk images <a href="#ref-7">[7]</a></td><td>Keep the running system as the saved system. The cost: an image is hard to share and compare.</td><td>Keep each skill as one small file. Then you can share it and compare versions.</td></tr>
-<tr><td>Unix <a href="#ref-8">[8]</a></td><td>Everything is a file. Small tools use one plain interface.</td><td>A controller is a file. Chat is the one interface.</td></tr>
-<tr><td>Git and Nix <a href="#ref-9">[9]</a> <a href="#ref-10">[10]</a></td><td>Name things by their content. Then no one can change history without a sign.</td><td>Each version and each result has a fingerprint and a place in a chain.</td></tr>
-<tr><td>Erlang supervisors <a href="#ref-11">[11]</a></td><td>Let it crash. Then go back to a known good state.</td><td>Repair a controller toward its tests.</td></tr>
-<tr><td>CI pipelines <a href="#ref-12">[12]</a></td><td>Keep steps as data. Stop at a failure. Run again from the failure.</td><td>A routine is a frame of steps.</td></tr>
+<tr id="prior-art-mcluhan-5"><td>McLuhan <a href="#ref-5">[5]</a></td><td>The medium has more effect than the content.</td><td>The form of the memory gives the properties.</td></tr>
+<tr id="prior-art-lisp-6"><td>Lisp <a href="#ref-6">[6]</a></td><td>When code is data, programs can write and change programs.</td><td>The pipeline that changes frames can change skills.</td></tr>
+<tr id="prior-art-smalltalk-images-7"><td>Smalltalk images <a href="#ref-7">[7]</a></td><td>Keep the running system as the saved system. The cost: an image is hard to share and compare.</td><td>Keep each skill as one small file. Then you can share it and compare versions.</td></tr>
+<tr id="prior-art-unix-8"><td>Unix <a href="#ref-8">[8]</a></td><td>Everything is a file. Small tools use one plain interface.</td><td>A controller is a file. Chat is the one interface.</td></tr>
+<tr id="prior-art-git-and-nix-9-10"><td>Git and Nix <a href="#ref-9">[9]</a> <a href="#ref-10">[10]</a></td><td>Name things by their content. Then no one can change history without a sign.</td><td>Each version and each result has a fingerprint and a place in a chain.</td></tr>
+<tr id="prior-art-erlang-supervisors-11"><td>Erlang supervisors <a href="#ref-11">[11]</a></td><td>Let it crash. Then go back to a known good state.</td><td>Repair a controller toward its tests.</td></tr>
+<tr id="prior-art-ci-pipelines-12"><td>CI pipelines <a href="#ref-12">[12]</a></td><td>Keep steps as data. Stop at a failure. Run again from the failure.</td><td>A routine is a frame of steps.</td></tr>
 </table>
 <p>We claim only the combination. The agent file is the frame that the pipeline changes. It runs through one chat door. Thus memory and work are the same object.</p>
 
-<h2>5&nbsp;·&nbsp;One worked example: a controller frame in the pipeline</h2>
+<h2 id="example">5&nbsp;·&nbsp;One worked example: a controller frame in the pipeline</h2>
 <p>An AI improves a piece of software overnight, in rounds. At the end of each night, it must do six steps. It checks the load, takes a baseline, releases, records what closed, verifies, and says where to start next. On the first nights, an AI did this close-out by hand. Then a controller locked it in. The close-out became a routine: a list of steps, kept as data. The routine stops at the first failure and starts again at that step. When the routine learned something, the pipeline changed the controller and sealed the new version.</p>
 <p>These counts come from the records of one such run. 12 improvement rounds closed 48 gaps. A verify found that 7 of the 29 checks that proved earlier closures had changed. The AI proved those 7 again, and then verify passed 29 of 29. Nine releases done by hand became one routine. Three hand mistakes during cross-checks became guarded actions. Each one is a change to the frame. The first mistake was a file pattern that copied nothing and looked like a pass. The second was a quirk in how a shell read a path. The third was a change that no one committed. This paper does not publish the records.</p>
 <details><summary>Details: how resume and verify use fingerprints</summary>
 <p>A seal keeps the SHA-256 fingerprint of the check that proved the result. The next run skips a sealed result only if the fingerprint of that check is the same. This is the lesson of Nix and of build caches that use content as the key <a href="#ref-10">[10]</a>. To reopen a sealed result, you must ask for it and give a written reason. The pipeline seals the reason too.</p>
 </details>
 
-<h2>6&nbsp;·&nbsp;Reduction to practice</h2>
+<h2 id="practice">6&nbsp;·&nbsp;Reduction to practice</h2>
 <p><b>The proof.</b> <a href="play/replay.html">One page</a> runs with no network. On it, you do a step by hand and the controller frame comes into existence. Then you lock the step, run the job in one call, and run it again. The second run skips everything. Then you change one action. The page adds a fingerprint and a link in the chain for each change. Verify asks for re-proof. A routine stops at the failed step and starts again there. The page has no code for history, replay or resume. They come from the frame. The fingerprints are real SHA-256. <code>node scripts/check.mjs</code> runs the same engine and the repository checks.</p>
 <p><b>The example controller.</b> <a href="controller/climb_controller_agent.py">One agent file</a> in standard-library Python keeps all its memory in one chain of frames. Its actions are <code>by_hand</code>, <code>lock</code>, <code>run</code>, <code>verify</code>, <code>history</code>, <code>replay</code>, <code>reopen</code>, <code>routine</code> and <code>status</code>. Put it in the agent folder of any Brainstem and ask for it by chat. <a href="controller/test_controller.py">Its tests</a> are in the same folder.</p>
 
 <h2 id="alien">7&nbsp;·&nbsp;More impressive, more alien</h2>
 <p>This list shows what a runnable frame makes possible. A <span class="tag shown">shown</span> mark means that the proof in this paper does it. A <span class="tag">not yet shown</span> mark means that it is a design only.</p>
 <ol class="alien">
-<li><b>You can still call each job that an AI did.</b> <span class="tag shown">shown</span><br>Memory kept as notes must become work again. Memory kept as work is a call.</li>
-<li><b>A newer model gets all past skills and improves each one as a new frame.</b> <span class="tag">not yet shown</span><br>Without a frame that carries its own tests, a new model starts from nothing and has no target.</li>
-<li><b>A night starts exactly where the last night stopped, and trusts nothing.</b> <span class="tag shown">shown</span><br>A safe skip needs the fingerprint of the proving check. Nobody can check a note that says "done".</li>
-<li><b>You can replay and steer the history of a skill, as with all chains of frames.</b> <span class="tag shown">shown</span> (the chain) · <span class="tag">not yet shown</span> (steering)<br>A skill in a prompt or in model weights has no chain to replay.</li>
-<li><b>To learn what exists, you ask. You do not search.</b> <span class="tag">not yet shown</span><br>Files tell what someone wrote. Only the running thing can tell what still works.</li>
-<li><b>Many AIs change the same skills at the same time, with no collisions.</b> <span class="tag">not yet shown</span><br>Without holds and append-only frames, one writer overwrites another.</li>
-<li><b>A mistake that an AI makes one time becomes a guard for the next time.</b> <span class="tag shown">shown</span> (in the worked example)<br>Without a frame to change, the repair stays in one chat. The same mistake occurs again.</li>
-<li><b>A person changes a routine with one added line.</b> <span class="tag shown">shown</span><br>When steps are code, a change needs a programmer. When a routine is a frame of steps, a change needs one sentence.</li>
-<li><b>A skill moves between machines and Brainstems with no change.</b> <span class="tag">not yet shown</span><br>A thing with more than one door is tied to its host. A file whose only contract is chat is not.</li>
+<li id="practice-you-can-still-call-each"><b>You can still call each job that an AI did.</b> <span class="tag shown">shown</span><br>Memory kept as notes must become work again. Memory kept as work is a call.</li>
+<li id="practice-a-newer-model-gets-all-p"><b>A newer model gets all past skills and improves each one as a new frame.</b> <span class="tag">not yet shown</span><br>Without a frame that carries its own tests, a new model starts from nothing and has no target.</li>
+<li id="practice-a-night-starts-exactly-w"><b>A night starts exactly where the last night stopped, and trusts nothing.</b> <span class="tag shown">shown</span><br>A safe skip needs the fingerprint of the proving check. Nobody can check a note that says "done".</li>
+<li id="practice-you-can-replay-and-steer"><b>You can replay and steer the history of a skill, as with all chains of frames.</b> <span class="tag shown">shown</span> (the chain) · <span class="tag">not yet shown</span> (steering)<br>A skill in a prompt or in model weights has no chain to replay.</li>
+<li id="practice-to-learn-what-exists-you"><b>To learn what exists, you ask. You do not search.</b> <span class="tag">not yet shown</span><br>Files tell what someone wrote. Only the running thing can tell what still works.</li>
+<li id="practice-many-ais-change-the-same"><b>Many AIs change the same skills at the same time, with no collisions.</b> <span class="tag">not yet shown</span><br>Without holds and append-only frames, one writer overwrites another.</li>
+<li id="practice-a-mistake-that-an-ai-mak"><b>A mistake that an AI makes one time becomes a guard for the next time.</b> <span class="tag shown">shown</span> (in the worked example)<br>Without a frame to change, the repair stays in one chat. The same mistake occurs again.</li>
+<li id="practice-a-person-changes-a-routi"><b>A person changes a routine with one added line.</b> <span class="tag shown">shown</span><br>When steps are code, a change needs a programmer. When a routine is a frame of steps, a change needs one sentence.</li>
+<li id="practice-a-skill-moves-between-ma"><b>A skill moves between machines and Brainstems with no change.</b> <span class="tag">not yet shown</span><br>A thing with more than one door is tied to its host. A file whose only contract is chat is not.</li>
 </ol>
 
-<h2>8&nbsp;·&nbsp;Limitations</h2>
+<h2 id="limitations">8&nbsp;·&nbsp;Limitations</h2>
 <ul>
-  <li><b>The live records are not public.</b> A reader can run only the proof and the example controller again.</li>
-  <li><b>Free does not mean no cost.</b> The properties need no extra system. But a controller is only as good as its tests.</li>
-  <li><b>Chat adds a step, and that step can miss.</b> The missed-call measurements in Working Sets apply here too.</li>
-  <li><b>A fingerprint shows that two things are the same. It does not show that they are correct.</b></li>
-  <li><b>One set of agents, one machine.</b> No other team uses the pattern at scale yet.</li>
+  <li id="limitations-the-live-records-are-not"><b>The live records are not public.</b> A reader can run only the proof and the example controller again.</li>
+  <li id="limitations-free-does-not-mean-no-co"><b>Free does not mean no cost.</b> The properties need no extra system. But a controller is only as good as its tests.</li>
+  <li id="limitations-chat-adds-a-step-and-tha"><b>Chat adds a step, and that step can miss.</b> The missed-call measurements in Working Sets apply here too.</li>
+  <li id="limitations-a-fingerprint-shows-that"><b>A fingerprint shows that two things are the same. It does not show that they are correct.</b></li>
+  <li id="limitations-one-set-of-agents-one-ma"><b>One set of agents, one machine.</b> No other team uses the pattern at scale yet.</li>
 </ul>
 
-<h2>9&nbsp;·&nbsp;Conclusion</h2>
+<h2 id="conclusion">9&nbsp;·&nbsp;Conclusion</h2>
 <p>Frame Chains made history possible to verify. Living Holograms made history possible to steer. Thought Contracts made abilities into plain files. Working Sets checked a run by what ran. The Brainstem Controller Pattern completes the loop: the ability is the frame. The pipeline that keeps our records now also keeps our skills. These skills run. Thus our memory is a thing that we call, not a thing that we search. The medium is the message.</p>
 
-<h2>10&nbsp;·&nbsp;References</h2>
+<h2 id="references">10&nbsp;·&nbsp;References</h2>
 <ol class="refs">
   <li id="ref-1">K. Wildfeuer. <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a>. RapterBox LLC, 2026.</li>
   <li id="ref-2">K. Wildfeuer. <a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a>. RapterBox LLC, 2026.</li>
@@ -231,5 +238,13 @@ footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 18px;
 <p>RAPP paper · part 5 of <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a> → <a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a> → <a href="https://kody-w.github.io/thought-contracts/paper.html">Thought Contracts</a> → <a href="https://kody-w.github.io/shared-presents/paper.html">Working Sets</a> → The Brainstem Controller Pattern · © 2026 RapterBox LLC · substrate: rapp/1</p>
 </footer>
 </main>
+<script id="anchor-links-js">
+for(const el of document.querySelectorAll('h2[id],h3[id],tr[id],li[id]')){
+ const b=document.createElement('button');b.className='alink';b.type='button';b.textContent='#';
+ b.title='Copy a link to this part';b.setAttribute('aria-label','Copy a link to this part');
+ b.onclick=e=>{e.preventDefault();const u=location.href.split('#')[0]+'#'+el.id;history.replaceState(null,'','#'+el.id);
+  navigator.clipboard&&navigator.clipboard.writeText(u);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1500)};
+ (el.tagName==='TR'?el.firstElementChild:el).appendChild(b)}
+</script>
 </body>
 </html>

@@ -75,7 +75,7 @@ for (const f of files) { const s = readFileSync(f, "utf8").toLowerCase(); for (c
 check(`no forbidden words in any file (${words.length} words checked)` + (hits.length ? ": " + hits.join(", ") : ""), hits.length === 0);
 const paper = readFileSync(join(ROOT, "paper.html"), "utf8");
 const alien = paper.split('id="alien"')[1] || "";
-const items = (alien.split("</ol>")[0].match(/<li>/g) || []).length;
+const items = (alien.split("</ol>")[0].match(/<li[ >]/g) || []).length;
 check(`the paper has a "More impressive, more alien" section with at least 7 items (${items})`, /More impressive, more alien/.test(paper) && items >= 7);
 // plain-language check: prose sentences in the paper, the proof page and the README
 function sentences(html) {
