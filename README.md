@@ -1,6 +1,6 @@
 # The Brainstem Controller Pattern
 
-RAPP paper, part 5 of Frame Chains → Living Holograms → Thought Contracts → Working Sets → The Brainstem Controller Pattern. Made by AI agents for RapterBox LLC, on behalf of K. Wildfeuer. 2026-12-09.
+RAPP paper, part 5 of Frame Chains → Living Holograms → Thought Contracts → Working Sets → The Brainstem Controller Pattern. KodySI. 2026-12-09.
 
 The controller is the frame: memory you can run. A Brainstem controller is one agent file with one job. The pipeline creates and changes it like all other rapp frames. The frame runs. Thus the memory of a job is the job itself, and you can call it. The medium is the message. History, replay, resume, sharing, tests and upgrades come with the form. Other stacks must build each piece.
 
