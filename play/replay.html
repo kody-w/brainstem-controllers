@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Brainstem Controller Pattern · run the proof</title>
+<meta name="description" content="See a controller frame start, run, change and go into a chain. History, replay and resume are free.">
+<style>
+:root{--bg:#f7f4ee;--ink:#1d1b18;--soft:#6b655c;--rule:#d9d2c5;--card:#fffdf8;--ok:#1f6f43;--bad:#a3341f;--accent:#8a4a1c}
+@media (prefers-color-scheme:dark){:root{--bg:#161412;--ink:#ece6da;--soft:#a39b8e;--rule:#3a352e;--card:#1f1c19;--ok:#6fcf97;--bad:#f0907a;--accent:#e0a36b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Source Serif 4",serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}a{color:var(--accent)}
+h1{font-size:28px;margin:8px 0 4px}p.lead{color:var(--soft);margin:0 0 18px}
+.steps{display:grid;gap:8px;margin:14px 0}button{font:600 16px/1.2 system-ui,sans-serif;padding:13px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+button.on{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}button small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;margin:12px 0}
+.label{font:600 12px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font:500 14px/1 system-ui,sans-serif;padding:7px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--soft)}
+.chip.open{border-color:var(--ok);color:var(--ok);font-weight:700}
+.turn{padding:9px 0;border-top:1px solid var(--rule)}.turn:first-child{border-top:0}.asked{font-weight:600}.said{color:var(--soft)}
+.ran{font:600 13px/1 system-ui,sans-serif;margin-top:4px}.ran.same{color:var(--ok)}.ran.diff{color:var(--bad)}
+.verdict{font:700 18px/1.3 system-ui,sans-serif}.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}.verdict+p{margin:6px 0 0;color:var(--soft)}
+.chain{display:flex;flex-direction:column;gap:6px}.fr{font:13px/1.35 ui-monospace,Menlo,monospace;padding:7px 9px;border-radius:8px;border:1px solid var(--rule)}
+.fr.controller{border-color:var(--accent)}.fr.result{border-color:var(--ok)}.fr.reopen,.fr.routine{border-color:var(--bad)}.fr b{font-family:system-ui,sans-serif}
+.fr .h{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../paper.html">← The Brainstem Controller Pattern, the paper</a></p>
+<h1>Run the proof</h1>
+<p class="lead">This page uses a small job: tidy some notes and write a summary. Push the steps in order. The controller becomes a frame. It runs, changes and goes into one chain. This page has no code for history, replay or resume. The page reads them from the chain.</p>
+<div class="steps" id="steps"></div>
+<div class="card"><div class="label">What just happened</div><div class="verdict" id="result">Nothing yet</div><p id="note"></p></div>
+<div class="card"><div class="label">The controller now</div><div id="ctl"></div></div>
+<div class="card"><div class="label">The chain · newest first</div><div class="chain" id="chain"></div></div>
+<p class="lead">The fingerprints are real SHA-256. This page makes them. The repository check runs the same engine.</p>
+</main>
+<script src="core.js"></script>
+<script>
+const C = CF.chain(), N = "notes", $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const act = { "check load": async () => true, "take a baseline": async () => true,
+  verify: async c => { const v = await CF.verify(c, N); return { ok: v.ok, why: v.changed.join(", ") + " changed" }; }, "say where to start": async () => true };
+const ROUTINE = ["check load", "take a baseline", "verify", "say where to start"];
+const STEPS = [
+  { k: "hand", t: "1. Do a step by hand", s: "Tidy the notes once, by hand.", go: async () => { await CF.create(C, N, {}); await CF.byHand(C, N, "tidy", "sort the notes by date and drop blank lines"); const r = await CF.run(C, N); return [r.done ? "Done" : "Not done: still by hand", "The controller is now a frame, with versions 1 and 2. The tidy step is only a record of work done by hand. A call does nothing for that step."]; } },
+  { k: "lock", t: "2. Lock it as an action", s: "The hand step becomes part of the controller.", go: async () => { await CF.lock(C, N, "tidy", "sort the notes by date and drop blank lines"); await CF.lock(C, N, "summary", "write a five-line summary of the tidy notes"); return ["Two new versions", "Each lock makes a new version of the controller frame. Each version gets a fingerprint and goes into the chain."]; } },
+  { k: "run", t: "3. Run the job", s: "One call.", go: async () => { const r = await CF.run(C, N); return [r.done ? "Done in one call" : "Not done", "Ran " + r.ran.join(", ") + ". Each result is a sealed frame. It names the controller version that made it."]; } },
+  { k: "again", t: "4. Run it again", s: "Nothing changed.", go: async () => { const n = C.frames.length, r = await CF.run(C, N); return ["Skipped " + r.skipped.length + " of " + (r.ran.length + r.skipped.length), "No frames added (" + n + " before, " + C.frames.length + " after). Resume is free. The chain already shows that these exact actions did this work."]; } },
+  { k: "mutate", t: "5. Change one action", s: "A better summary: three lines, not five.", go: async () => { await CF.lock(C, N, "summary", "write a three-line summary of the tidy notes"); const v = await CF.verify(C, N); return ["Verify: prove " + v.changed.join(", ") + " again", v.same + " of " + v.total + " sealed results still agree with their action. The fingerprint shows that the changed one does not."]; } },
+  { k: "routine", t: "6. Close out with a routine", s: "Four steps kept as data.", go: async () => { const r = await CF.routine(C, "close out", ROUTINE, act); return [r.done ? "Routine done" : "Stopped at " + r.stoppedAt, "Ran " + r.ran.join(", ") + ". " + (r.done ? "" : "It stops at the first failure. The next run starts at that step.")]; } },
+  { k: "fix", t: "7. Run the job, then the routine again", s: "Only the changed action runs again. The routine starts where it stopped.", go: async () => { const r = await CF.run(C, N); const t = await CF.routine(C, "close out", ROUTINE, act); return [t.done ? "Routine resumed and finished" : "Stopped at " + t.stoppedAt, "The job reran only " + r.ran.join(", ") + ". The routine ran " + t.ran.join(", ") + ". It started at the step where it stopped."]; } },
+  { k: "replay", t: "8. Replay version 4", s: "The controller as it was.", go: async () => { const h = CF.history(C, N), v = CF.controllerAt(C, N, h[3].n), ok = await CF.chainOk(C); return ["Version 4: summary was “" + v.actions.summary + "”", h.length + " versions read off the chain. Chain check: " + (ok.ok ? "unbroken, " + ok.frames + " frames" : "broken at " + ok.at) + "."]; } },
+];
+let next = 0;
+function draw() {
+  $("steps").innerHTML = STEPS.map((x, i) => `<button data-i="${i}" ${i !== next ? "disabled" : ""} class="${i < next ? "on" : ""}">${x.t}<small>${x.s}</small></button>`).join("");
+  const ctl = CF.controllerAt(C, N);
+  $("ctl").innerHTML = ctl ? `<div class="turn"><div class="asked">Version ${ctl.version} · ${ctl.hash.slice(0, 12)}</div>${Object.entries(ctl.actions).map(([a, w]) => `<div class="said">action <b>${esc(a)}</b>: ${esc(w)}</div>`).join("")}${Object.keys(ctl.hand).map(a => `<div class="ran diff">by hand: ${esc(a)}</div>`).join("")}</div>` : "<p>No controller yet.</p>";
+  $("chain").innerHTML = [...C.frames].reverse().map(f => `<div class="fr ${f.kind}"><b>#${f.n} ${f.kind}</b> ${f.kind === "controller" ? "v" + f.version + " · " + esc(f.why) : esc(f.action || f.name)}${f.kind === "routine" ? " · at step " + (f.at + 1) : ""}<div class="h">${f.hash.slice(0, 16)} ← ${f.prev.slice(0, 16)}</div></div>`).join("");
+  document.body.dataset.step = next; document.body.dataset.frames = C.frames.length;
+}
+$("steps").addEventListener("click", async e => { const b = e.target.closest("button"); if (!b || +b.dataset.i !== next) return;
+  const [head, note] = await STEPS[next].go(); next++; $("result").textContent = head; $("note").textContent = note; draw(); });
+draw();
+</script>
+</body>
+</html>
