@@ -69,5 +69,13 @@ class TestTheControllerIsAFrame(unittest.TestCase):
         self.assertEqual(sha("abc")[:16], "ba7816bf8f01cfea")
 
 
+class TestTheProofRecords(unittest.TestCase):
+    def test_sealed_proof_chain_reverifies(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "records"))
+        import verify_records
+        bad = [n for n, ok in verify_records.checks() if not ok]
+        self.assertEqual(bad, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

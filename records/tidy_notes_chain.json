@@ -1,0 +1,565 @@
+[
+ {
+  "kind": "controller",
+  "job": "tidy_notes",
+  "version": 1,
+  "actions": {},
+  "hand": {
+   "tidy": "Write a Python function tidy(text: str) -> str that tidies a messy notes file. Each note line starts with a date, then a colon or a dash, then the note text. Output one header line '## YYYY-MM-DD' per date, oldest first, each followed by its notes as '- note' lines. Return the result as one string."
+  },
+  "why": "tried by hand: tidy",
+  "n": 1,
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hash": "5886fce50b8cdb94051fcb1f00954a43a695100a21818a128cf6c5e736111cea"
+ },
+ {
+  "kind": "controller",
+  "job": "tidy_notes",
+  "version": 2,
+  "actions": {
+   "tidy": "import re\nfrom collections import defaultdict\nfrom datetime import date\n\n_LINE = re.compile(r\"^\\s*(\\d{4}-\\d{2}-\\d{2})\\s*[:\\-]\\s*(.*?)\\s*$\")\n\n\ndef tidy(text: str) -> str:\n    notes = defaultdict(list)\n    for line in text.splitlines():\n        m = _LINE.match(line)\n        if not m:\n            continue\n        day, note = m.group(1), m.group(2)\n        try:\n            date.fromisoformat(day)\n        except ValueError:\n            continue\n        if note:\n            notes[day].append(note)\n\n    out = []\n    for day in sorted(notes):\n        out.append(f\"## {day}\")\n        out.extend(f\"- {n}\" for n in notes[day])\n    return \"\\n\".join(out)\n"
+  },
+  "hand": {},
+  "why": "base attempt 1 by claude-haiku-5-5",
+  "n": 2,
+  "prev": "5886fce50b8cdb94051fcb1f00954a43a695100a21818a128cf6c5e736111cea",
+  "hash": "55d23ce387200483475e1965c30b4886ea6ad0642db50a352d9829bd94e0b512"
+ },
+ {
+  "kind": "result",
+  "job": "tidy_notes",
+  "step": "tidy",
+  "key": "bc2459c92ba8cb388965b2b07a16b0f66310e15bf8a8a6190fe52a0c649109f2",
+  "by": "55d23ce387200483475e1965c30b4886ea6ad0642db50a352d9829bd94e0b512",
+  "n": 3,
+  "prev": "55d23ce387200483475e1965c30b4886ea6ad0642db50a352d9829bd94e0b512",
+  "hash": "b1d9cee650786c05f2f554f807a656d1bb82d953c36eb2c5ba3c249dba2602be"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes",
+  "version": 2,
+  "action_hash": "55d23ce387200483475e1965c30b4886ea6ad0642db50a352d9829bd94e0b512",
+  "set": "base",
+  "passed": 1,
+  "of": 8,
+  "failed": [
+   "simple",
+   "blank lines and spaces",
+   "duplicate dates merge, order kept",
+   "exact duplicate note dropped",
+   "stray slash date",
+   "dash separator",
+   "undated line goes last"
+  ],
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "seconds": 6.0,
+  "n": 4,
+  "prev": "b1d9cee650786c05f2f554f807a656d1bb82d953c36eb2c5ba3c249dba2602be",
+  "hash": "d104abf2942f7185079b138f8bc1e891a22a1be5e25723d89b79435a0142efa3"
+ },
+ {
+  "kind": "failure",
+  "job": "tidy_notes",
+  "version": 2,
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "cases": [
+   {
+    "case": "simple",
+    "wanted": "## 2026-12-01\n- call Ana\n## 2026-12-02\n- buy milk\n",
+    "got": "## 2026-12-01\n- call Ana\n## 2026-12-02\n- buy milk"
+   },
+   {
+    "case": "blank lines and spaces",
+    "wanted": "## 2026-12-01\n- call Ana\n- fix sink\n",
+    "got": "## 2026-12-01\n- call   Ana\n- fix sink"
+   },
+   {
+    "case": "duplicate dates merge, order kept",
+    "wanted": "## 2026-12-01\n- b\n## 2026-12-03\n- a\n- c\n",
+    "got": "## 2026-12-01\n- b\n## 2026-12-03\n- a\n- c"
+   },
+   {
+    "case": "exact duplicate note dropped",
+    "wanted": "## 2026-12-01\n- pay rent\n",
+    "got": "## 2026-12-01\n- pay rent\n- pay rent"
+   },
+   {
+    "case": "stray slash date",
+    "wanted": "## 2026-12-01\n- plant bulbs\n- water them\n",
+    "got": "## 2026-12-01\n- water them"
+   },
+   {
+    "case": "dash separator",
+    "wanted": "## 2026-12-05\n- book flight\n",
+    "got": "## 2026-12-05\n- book flight"
+   },
+   {
+    "case": "undated line goes last",
+    "wanted": "## 2026-12-01\n- call Ana\n## undated\n- remember the keys\n",
+    "got": "## 2026-12-01\n- call Ana"
+   }
+  ],
+  "n": 5,
+  "prev": "d104abf2942f7185079b138f8bc1e891a22a1be5e25723d89b79435a0142efa3",
+  "hash": "4d5b0666c82648864c52f40b0b84c6e8718a5c4f64e05da48666ab44d5ef9fb8"
+ },
+ {
+  "kind": "controller",
+  "job": "tidy_notes",
+  "version": 3,
+  "actions": {
+   "tidy": "import re\nfrom collections import defaultdict\nfrom datetime import date\n\n_LINE = re.compile(r\"^\\s*(\\d{4}-\\d{2}-\\d{2})\\s*[:\\-]\\s*(.*?)\\s*$\")\n\n\ndef tidy(text: str) -> str:\n    notes = defaultdict(list)\n    for line in text.splitlines():\n        m = _LINE.match(line)\n        if not m:\n            continue\n        day, note = m.group(1), \" \".join(m.group(2).split())\n        try:\n            date.fromisoformat(day)\n        except ValueError:\n            continue\n        if note and note not in notes[day]:\n            notes[day].append(note)\n\n    out = []\n    for day in sorted(notes):\n        out.append(f\"## {day}\")\n        out.extend(f\"- {n}\" for n in notes[day])\n    return \"\".join(f\"{line}\\n\" for line in out)\n"
+  },
+  "hand": {},
+  "why": "base attempt 2 by claude-haiku-5-5",
+  "n": 6,
+  "prev": "4d5b0666c82648864c52f40b0b84c6e8718a5c4f64e05da48666ab44d5ef9fb8",
+  "hash": "72576f3e95017766544f05ed6083324721edffefc228c911ea378cb56cd2f56b"
+ },
+ {
+  "kind": "result",
+  "job": "tidy_notes",
+  "step": "tidy",
+  "key": "b1587caf1947fc676ce014b625218fcb9ac6805b8d7d9a7ab5d904c74adee88c",
+  "by": "72576f3e95017766544f05ed6083324721edffefc228c911ea378cb56cd2f56b",
+  "n": 7,
+  "prev": "72576f3e95017766544f05ed6083324721edffefc228c911ea378cb56cd2f56b",
+  "hash": "2f81c52d0d55739aedbba9b8eb6005c1198f657fc6f704caf252f009507548d9"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes",
+  "version": 3,
+  "action_hash": "72576f3e95017766544f05ed6083324721edffefc228c911ea378cb56cd2f56b",
+  "set": "base",
+  "passed": 6,
+  "of": 8,
+  "failed": [
+   "stray slash date",
+   "undated line goes last"
+  ],
+  "model": "claude-haiku-5-5",
+  "attempt": 2,
+  "seconds": 4.7,
+  "n": 8,
+  "prev": "2f81c52d0d55739aedbba9b8eb6005c1198f657fc6f704caf252f009507548d9",
+  "hash": "46a52f765990079d8f3474672c6d225b7bb05331240940b2d201e9a0f9c00590"
+ },
+ {
+  "kind": "failure",
+  "job": "tidy_notes",
+  "version": 3,
+  "model": "claude-haiku-5-5",
+  "attempt": 2,
+  "cases": [
+   {
+    "case": "stray slash date",
+    "wanted": "## 2026-12-01\n- plant bulbs\n- water them\n",
+    "got": "## 2026-12-01\n- water them\n"
+   },
+   {
+    "case": "undated line goes last",
+    "wanted": "## 2026-12-01\n- call Ana\n## undated\n- remember the keys\n",
+    "got": "## 2026-12-01\n- call Ana\n"
+   }
+  ],
+  "n": 9,
+  "prev": "46a52f765990079d8f3474672c6d225b7bb05331240940b2d201e9a0f9c00590",
+  "hash": "68a92ee5c7f7ea77cdbd8e27ddf6c7042d96e61afd48b796823d9750008b7ab2"
+ },
+ {
+  "kind": "controller",
+  "job": "tidy_notes",
+  "version": 4,
+  "actions": {
+   "tidy": "import re\nfrom collections import defaultdict\nfrom datetime import date\n\n_LINE = re.compile(\n    r\"^\\s*(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})\\s*[:\\-]\\s*(.*?)\\s*$\"\n)\n\n\ndef tidy(text: str) -> str:\n    notes = defaultdict(list)\n    undated = []\n    for line in text.splitlines():\n        if not line.strip():\n            continue\n        m = _LINE.match(line)\n        day = None\n        if m:\n            try:\n                day = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))\n            except ValueError:\n                day = None\n        if day is None:\n            note = \" \".join(line.split())\n            if note and note not in undated:\n                undated.append(note)\n            continue\n        note = \" \".join(m.group(4).split())\n        if note and note not in notes[day]:\n            notes[day].append(note)\n\n    out = []\n    for day in sorted(notes):\n        out.append(f\"## {day.isoformat()}\")\n        out.extend(f\"- {n}\" for n in notes[day])\n    if undated:\n        out.append(\"## undated\")\n        out.extend(f\"- {n}\" for n in undated)\n    return \"\".join(f\"{line}\\n\" for line in out)\n"
+  },
+  "hand": {},
+  "why": "base attempt 3 by claude-haiku-5-5",
+  "n": 10,
+  "prev": "68a92ee5c7f7ea77cdbd8e27ddf6c7042d96e61afd48b796823d9750008b7ab2",
+  "hash": "b6c79dd81a599a29b7da44ce91c69952c0669f67d4df2eee5d7209fbc1f63870"
+ },
+ {
+  "kind": "result",
+  "job": "tidy_notes",
+  "step": "tidy",
+  "key": "54d91b32cd065e9390720d51427570636729f7022f9cca93af8f942dfdcd9993",
+  "by": "b6c79dd81a599a29b7da44ce91c69952c0669f67d4df2eee5d7209fbc1f63870",
+  "n": 11,
+  "prev": "b6c79dd81a599a29b7da44ce91c69952c0669f67d4df2eee5d7209fbc1f63870",
+  "hash": "fe7b20650bba3949c80d6984092fdec88a0acd494fee1c222d78649288bc39d4"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes",
+  "version": 4,
+  "action_hash": "b6c79dd81a599a29b7da44ce91c69952c0669f67d4df2eee5d7209fbc1f63870",
+  "set": "base",
+  "passed": 8,
+  "of": 8,
+  "failed": [],
+  "model": "claude-haiku-5-5",
+  "attempt": 3,
+  "seconds": 5.2,
+  "n": 12,
+  "prev": "fe7b20650bba3949c80d6984092fdec88a0acd494fee1c222d78649288bc39d4",
+  "hash": "7c14e4a83b2cc262ede4ececc4799f741b0cbab5d36885901cf64655a992293f"
+ },
+ {
+  "kind": "lesson",
+  "job": "tidy_notes",
+  "case": "simple",
+  "lesson": "Case 'simple' failed at attempt 1 (it gave '## 2026-12-01\\n- call Ana\\n## 2026-12-02\\n- buy milk'); the current action handles it.",
+  "n": 13,
+  "prev": "7c14e4a83b2cc262ede4ececc4799f741b0cbab5d36885901cf64655a992293f",
+  "hash": "e8feb89d1f5cc25937e8ce6e2a092bd11e4e54e885b77fc540ed487a964c5b8e"
+ },
+ {
+  "kind": "lesson",
+  "job": "tidy_notes",
+  "case": "blank lines and spaces",
+  "lesson": "Case 'blank lines and spaces' failed at attempt 1 (it gave '## 2026-12-01\\n- call   Ana\\n- fix sink'); the current action handles it.",
+  "n": 14,
+  "prev": "e8feb89d1f5cc25937e8ce6e2a092bd11e4e54e885b77fc540ed487a964c5b8e",
+  "hash": "e249d1ac84e652dc35f1f222a6402f0eb60d85f24ef1b09d838d6e55ee91a130"
+ },
+ {
+  "kind": "lesson",
+  "job": "tidy_notes",
+  "case": "duplicate dates merge, order kept",
+  "lesson": "Case 'duplicate dates merge, order kept' failed at attempt 1 (it gave '## 2026-12-01\\n- b\\n## 2026-12-03\\n- a\\n- c'); the current action handles it.",
+  "n": 15,
+  "prev": "e249d1ac84e652dc35f1f222a6402f0eb60d85f24ef1b09d838d6e55ee91a130",
+  "hash": "29b0b6901ee6d55b31747224752bdc86144f0160ca441a25f5ef5d10b3d2486c"
+ },
+ {
+  "kind": "lesson",
+  "job": "tidy_notes",
+  "case": "exact duplicate note dropped",
+  "lesson": "Case 'exact duplicate note dropped' failed at attempt 1 (it gave '## 2026-12-01\\n- pay rent\\n- pay rent'); the current action handles it.",
+  "n": 16,
+  "prev": "29b0b6901ee6d55b31747224752bdc86144f0160ca441a25f5ef5d10b3d2486c",
+  "hash": "a272bdde8c90fa84464e7636dc9ea2cd06453e4f1ee9bdeac024dffbc551d728"
+ },
+ {
+  "kind": "lesson",
+  "job": "tidy_notes",
+  "case": "stray slash date",
+  "lesson": "Case 'stray slash date' failed at attempt 1 (it gave '## 2026-12-01\\n- water them'); the current action handles it.",
+  "n": 17,
+  "prev": "a272bdde8c90fa84464e7636dc9ea2cd06453e4f1ee9bdeac024dffbc551d728",
+  "hash": "5b35a19b913151dbc21c36cffd56ee1e5f2c2635fc1fa39695de53321f20415b"
+ },
+ {
+  "kind": "lesson",
+  "job": "tidy_notes",
+  "case": "dash separator",
+  "lesson": "Case 'dash separator' failed at attempt 1 (it gave '## 2026-12-05\\n- book flight'); the current action handles it.",
+  "n": 18,
+  "prev": "5b35a19b913151dbc21c36cffd56ee1e5f2c2635fc1fa39695de53321f20415b",
+  "hash": "7ea000f09bd8d8af9eb7090fe239445a825c9eccfd433a66b9128d22255b88c6"
+ },
+ {
+  "kind": "lesson",
+  "job": "tidy_notes",
+  "case": "undated line goes last",
+  "lesson": "Case 'undated line goes last' failed at attempt 1 (it gave '## 2026-12-01\\n- call Ana'); the current action handles it.",
+  "n": 19,
+  "prev": "7ea000f09bd8d8af9eb7090fe239445a825c9eccfd433a66b9128d22255b88c6",
+  "hash": "972be8583775605dfcb41ac3c4f631835c03add84a55eef6026fad6609456d42"
+ },
+ {
+  "kind": "proof",
+  "job": "tidy_notes",
+  "name": "inherit-a",
+  "model": "claude-haiku-5-5",
+  "attempts_to_green": 3,
+  "lessons": 7,
+  "n": 20,
+  "prev": "972be8583775605dfcb41ac3c4f631835c03add84a55eef6026fad6609456d42",
+  "hash": "5c6b0f2be562cbed286c97e23ee5388b1c7905459d1993ece66829042df9691e"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes",
+  "version": 4,
+  "action_hash": "b6c79dd81a599a29b7da44ce91c69952c0669f67d4df2eee5d7209fbc1f63870",
+  "set": "base",
+  "passed": 8,
+  "of": 8,
+  "failed": [],
+  "model": "none (inherited action called)",
+  "attempt": 0,
+  "n": 21,
+  "prev": "5c6b0f2be562cbed286c97e23ee5388b1c7905459d1993ece66829042df9691e",
+  "hash": "894678a686946a260290fe7006ff698273d8fedeb3e68cce6416c481e1b65c2f"
+ },
+ {
+  "kind": "inherit",
+  "job": "tidy_notes",
+  "from_version": 4,
+  "model_calls_before_pass": 0,
+  "passed": 8,
+  "of": 8,
+  "seconds": 0.009,
+  "n": 22,
+  "prev": "894678a686946a260290fe7006ff698273d8fedeb3e68cce6416c481e1b65c2f",
+  "hash": "4aa4c316ce49c0f6817a74cc628f5a2dbe99d4367a883b90eee7eefc232b17a9"
+ },
+ {
+  "kind": "controller",
+  "job": "tidy_notes",
+  "version": 5,
+  "actions": {
+   "tidy": "import re\nfrom collections import defaultdict\nfrom datetime import date\n\n_LINE = re.compile(\n    r\"^\\s*(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})\\s*[:\\-]\\s*(.*?)\\s*$\"\n)\n_DMY = re.compile(\n    r\"^\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s+([A-Za-z]+)\\.?,?\\s+(\\d{4})\\s*[:\\-]\\s*(.*?)\\s*$\"\n)\n_MDY = re.compile(\n    r\"^\\s*([A-Za-z]+)\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\s*[:\\-]\\s*(.*?)\\s*$\"\n)\n\n_MONTHS = {}\nfor _i, _name in enumerate(\n    [\"january\", \"february\", \"march\", \"april\", \"may\", \"june\", \"july\",\n     \"august\", \"september\", \"october\", \"november\", \"december\"], 1):\n    _MONTHS[_name] = _i\n    _MONTHS[_name[:3]] = _i\n_MONTHS[\"sept\"] = 9\n\n\ndef _parse(line):\n    m = _LINE.match(line)\n    if m:\n        try:\n            return date(int(m.group(1)), int(m.group(2)), int(m.group(3))), m.group(4)\n        except ValueError:\n            return None\n    m = _DMY.match(line)\n    if m:\n        mon = _MONTHS.get(m.group(2).lower())\n        if mon:\n            try:\n                return date(int(m.group(3)), mon, int(m.group(1))), m.group(4)\n            except ValueError:\n                return None\n    m = _MDY.match(line)\n    if m:\n        mon = _MONTHS.get(m.group(1).lower())\n        if mon:\n            try:\n                return date(int(m.group(3)), mon, int(m.group(2))), m.group(4)\n            except ValueError:\n                return None\n    return None\n\n\ndef tidy(text: str) -> str:\n    notes = defaultdict(list)\n    undated = []\n    for line in text.splitlines():\n        if not line.strip():\n            continue\n        parsed = _parse(line)\n        if parsed is None:\n            note = \" \".join(line.split())\n            if note and note not in undated:\n                undated.append(note)\n            continue\n        day, raw = parsed\n        note = \" \".join(raw.split())\n        if note and note not in notes[day]:\n            notes[day].append(note)\n\n    out = []\n    for day in sorted(notes):\n        out.append(f\"## {day.isoformat()}\")\n        out.extend(f\"- {n}\" for n in notes[day])\n    if undated:\n        out.append(\"## undated\")\n        out.extend(f\"- {n}\" for n in undated)\n    return \"\".join(f\"{line}\\n\" for line in out)\n"
+  },
+  "hand": {},
+  "why": "base+1 attempt 1 by claude-sonnet-5-5",
+  "n": 23,
+  "prev": "4aa4c316ce49c0f6817a74cc628f5a2dbe99d4367a883b90eee7eefc232b17a9",
+  "hash": "da3ca058ddc405716ca5cfcce65787f19a78d770d5664c0875ad1dcd358e96f9"
+ },
+ {
+  "kind": "result",
+  "job": "tidy_notes",
+  "step": "tidy",
+  "key": "02d9784664373f769dada5217271ed7531a64d77edd509026f02f8355bbcf28a",
+  "by": "da3ca058ddc405716ca5cfcce65787f19a78d770d5664c0875ad1dcd358e96f9",
+  "n": 24,
+  "prev": "da3ca058ddc405716ca5cfcce65787f19a78d770d5664c0875ad1dcd358e96f9",
+  "hash": "852325f4e3412c10c35e46d828cb7e16f43d15d02118601c00f5f33fa60557fa"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes",
+  "version": 5,
+  "action_hash": "da3ca058ddc405716ca5cfcce65787f19a78d770d5664c0875ad1dcd358e96f9",
+  "set": "base+1",
+  "passed": 9,
+  "of": 9,
+  "failed": [],
+  "model": "claude-sonnet-5-5",
+  "attempt": 1,
+  "seconds": 8.7,
+  "n": 25,
+  "prev": "852325f4e3412c10c35e46d828cb7e16f43d15d02118601c00f5f33fa60557fa",
+  "hash": "56b7ff4d071267d78e20836a20dd5a25b921f2e5dbecb4c3483ff046ee23566a"
+ },
+ {
+  "kind": "proof",
+  "job": "tidy_notes",
+  "name": "inherit-b",
+  "model": "claude-sonnet-5-5",
+  "model_calls_before_pass": 0,
+  "inherited_version": 4,
+  "base_passed_on_inherit": 8,
+  "base_of": 8,
+  "improve_attempts": 1,
+  "new_version": 5,
+  "new_version_hash": "da3ca058ddc405716ca5cfcce65787f19a78d770d5664c0875ad1dcd358e96f9",
+  "n": 26,
+  "prev": "56b7ff4d071267d78e20836a20dd5a25b921f2e5dbecb4c3483ff046ee23566a",
+  "hash": "e96b5fcfdd24e300c14fa74654fc62d8a6868b9d58ce3943610f90d1efe7a251"
+ },
+ {
+  "kind": "controller",
+  "job": "tidy_notes/fork-1",
+  "version": 1,
+  "actions": {
+   "tidy": "import re\nfrom collections import defaultdict\nfrom datetime import date\n\n_TIME = r\"(?:\\s+\\d{1,2}:\\d{2}(?::\\d{2})?)?\"  # optional time after the date, dropped\n_ORD = r\"(?:st|nd|rd|th)?\"\n_SEP = r\"\\s*[:\\-]\\s*(.*?)\\s*$\"\n\n_ISO = re.compile(r\"^\\s*(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})\" + _TIME + _SEP)\n_DMY = re.compile(r\"^\\s*(\\d{1,2})\" + _ORD + r\"\\s+([A-Za-z]+)\\.?,?\\s+(\\d{4})\" + _TIME + _SEP)\n_MDY = re.compile(r\"^\\s*([A-Za-z]+)\\.?\\s+(\\d{1,2})\" + _ORD + r\",?\\s+(\\d{4})\" + _TIME + _SEP)\n\n_MONTHS = {}\nfor _i, _name in enumerate(\n    [\"january\", \"february\", \"march\", \"april\", \"may\", \"june\", \"july\",\n     \"august\", \"september\", \"october\", \"november\", \"december\"], 1):\n    _MONTHS[_name] = _i\n    _MONTHS[_name[:3]] = _i\n_MONTHS[\"sept\"] = 9\n\n\ndef _make_date(year, month, day):\n    try:\n        return date(year, month, day)\n    except ValueError:\n        return None\n\n\ndef _parse(line):\n    m = _ISO.match(line)\n    if m:\n        day = _make_date(int(m.group(1)), int(m.group(2)), int(m.group(3)))\n        return (day, m.group(4)) if day else None\n\n    m = _DMY.match(line)\n    if m and (mon := _MONTHS.get(m.group(2).lower())):\n        day = _make_date(int(m.group(3)), mon, int(m.group(1)))\n        return (day, m.group(4)) if day else None\n\n    m = _MDY.match(line)\n    if m and (mon := _MONTHS.get(m.group(1).lower())):\n        day = _make_date(int(m.group(3)), mon, int(m.group(2)))\n        return (day, m.group(4)) if day else None\n\n    return None\n\n\ndef _clean(text):\n    return \" \".join(text.split())\n\n\ndef tidy(text: str) -> str:\n    notes = defaultdict(dict)  # day -> {casefolded note: first spelling}\n    undated = {}\n\n    for line in text.splitlines():\n        if not line.strip():\n            continue\n        parsed = _parse(line)\n        if parsed is None:\n            note = _clean(line)\n            if note:\n                undated.setdefault(note.casefold(), note)\n            continue\n        day, raw = parsed\n        note = _clean(raw)\n        if note:\n            notes[day].setdefault(note.casefold(), note)\n\n    out = []\n    for day in sorted(notes):\n        out.append(f\"## {day.isoformat()}\")\n        out.extend(f\"- {n}\" for n in notes[day].values())\n    if undated:\n        out.append(\"## undated\")\n        out.extend(f\"- {n}\" for n in undated.values())\n    return \"\".join(f\"{line}\\n\" for line in out)\n"
+  },
+  "hand": {},
+  "why": "fork 1 of tidy_notes v5 by claude-haiku-5-5",
+  "n": 27,
+  "prev": "e96b5fcfdd24e300c14fa74654fc62d8a6868b9d58ce3943610f90d1efe7a251",
+  "hash": "01579fa9133fb731974ae1641ea4c7951a0138bb42ba33eebf4272563150512c"
+ },
+ {
+  "kind": "result",
+  "job": "tidy_notes/fork-1",
+  "step": "tidy",
+  "key": "0b3feaf9727ec9f5398eadacaafee0ba577acb81cdf190ef436cd8ab902bbd71",
+  "by": "01579fa9133fb731974ae1641ea4c7951a0138bb42ba33eebf4272563150512c",
+  "n": 28,
+  "prev": "01579fa9133fb731974ae1641ea4c7951a0138bb42ba33eebf4272563150512c",
+  "hash": "7a487cd99474ce34e29c3d893f8eea43dbf7d0dd0f9def3012a1f041c62ddc78"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes/fork-1",
+  "version": 1,
+  "action_hash": "01579fa9133fb731974ae1641ea4c7951a0138bb42ba33eebf4272563150512c",
+  "set": "all",
+  "passed": 12,
+  "of": 12,
+  "failed": [],
+  "model": "claude-haiku-5-5",
+  "seconds": 17.6,
+  "bytes": 2318,
+  "n": 29,
+  "prev": "7a487cd99474ce34e29c3d893f8eea43dbf7d0dd0f9def3012a1f041c62ddc78",
+  "hash": "d587df2245570d65c7dc10e8c01633a4c694fe5b02ebba0490dd8b5a2cf4a0db"
+ },
+ {
+  "kind": "controller",
+  "job": "tidy_notes/fork-2",
+  "version": 1,
+  "actions": {
+   "tidy": "import re\nfrom collections import defaultdict\nfrom datetime import date\n\n_SEP = r\"(?:\\s+\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\s*[AaPp][Mm])?)?\\s*[:\\-]\\s*(.*?)\\s*$\"\n\n_ISO = re.compile(r\"^\\s*(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})\" + _SEP)\n_DMY = re.compile(\n    r\"^\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s+([A-Za-z]+)\\.?,?\\s+(\\d{4})\" + _SEP\n)\n_MDY = re.compile(\n    r\"^\\s*([A-Za-z]+)\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\" + _SEP\n)\n\n_MONTHS = {}\nfor _i, _name in enumerate(\n    [\"january\", \"february\", \"march\", \"april\", \"may\", \"june\", \"july\",\n     \"august\", \"september\", \"october\", \"november\", \"december\"], 1):\n    _MONTHS[_name] = _i\n    _MONTHS[_name[:3]] = _i\n_MONTHS[\"sept\"] = 9\n\n\ndef _make(y, m, d):\n    try:\n        return date(int(y), int(m), int(d))\n    except ValueError:\n        return None\n\n\ndef _parse(line):\n    \"\"\"Return (date, note) or None if the line has no valid leading date.\"\"\"\n    m = _ISO.match(line)\n    if m:\n        d = _make(m.group(1), m.group(2), m.group(3))\n        return (d, m.group(4)) if d else None\n    m = _DMY.match(line)\n    if m:\n        mon = _MONTHS.get(m.group(2).lower())\n        if mon:\n            d = _make(m.group(3), mon, m.group(1))\n            return (d, m.group(4)) if d else None\n    m = _MDY.match(line)\n    if m:\n        mon = _MONTHS.get(m.group(1).lower())\n        if mon:\n            d = _make(m.group(3), mon, m.group(2))\n            return (d, m.group(4)) if d else None\n    return None\n\n\ndef _add(bucket, note):\n    \"\"\"Add note unless an equivalent (case/space-insensitive) one exists.\"\"\"\n    if note:\n        bucket.setdefault(note.casefold(), note)\n\n\ndef tidy(text: str) -> str:\n    notes = defaultdict(dict)\n    undated = {}\n    for line in text.splitlines():\n        if not line.strip():\n            continue\n        parsed = _parse(line)\n        if parsed is None:\n            _add(undated, \" \".join(line.split()))\n        else:\n            day, raw = parsed\n            _add(notes[day], \" \".join(raw.split()))\n\n    out = []\n    for day in sorted(notes):\n        if not notes[day]:\n            continue\n        out.append(f\"## {day.isoformat()}\")\n        out.extend(f\"- {n}\" for n in notes[day].values())\n    if undated:\n        out.append(\"## undated\")\n        out.extend(f\"- {n}\" for n in undated.values())\n    return \"\".join(f\"{line}\\n\" for line in out)\n"
+  },
+  "hand": {},
+  "why": "fork 2 of tidy_notes v5 by claude-sonnet-5-5",
+  "n": 30,
+  "prev": "d587df2245570d65c7dc10e8c01633a4c694fe5b02ebba0490dd8b5a2cf4a0db",
+  "hash": "eb5ce4afda0120fa9608fada8e93d9cc2ae65a50d4dcdb3ce0ea799dca9f41d5"
+ },
+ {
+  "kind": "result",
+  "job": "tidy_notes/fork-2",
+  "step": "tidy",
+  "key": "66baa74a5518c3a80974a182bd26523a9d32924fba3326257281d4d238e76216",
+  "by": "eb5ce4afda0120fa9608fada8e93d9cc2ae65a50d4dcdb3ce0ea799dca9f41d5",
+  "n": 31,
+  "prev": "eb5ce4afda0120fa9608fada8e93d9cc2ae65a50d4dcdb3ce0ea799dca9f41d5",
+  "hash": "8b7fdb66485b26dae22a76b8e82388672aa43add256ccd0355cc35211e09f79d"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes/fork-2",
+  "version": 1,
+  "action_hash": "eb5ce4afda0120fa9608fada8e93d9cc2ae65a50d4dcdb3ce0ea799dca9f41d5",
+  "set": "all",
+  "passed": 12,
+  "of": 12,
+  "failed": [],
+  "model": "claude-sonnet-5-5",
+  "seconds": 11.1,
+  "bytes": 2299,
+  "n": 32,
+  "prev": "8b7fdb66485b26dae22a76b8e82388672aa43add256ccd0355cc35211e09f79d",
+  "hash": "6486d3a7a72d2ae86abb142da8618e161df491a51fad9dae5d5393081952171a"
+ },
+ {
+  "kind": "controller",
+  "job": "tidy_notes/fork-3",
+  "version": 1,
+  "actions": {
+   "tidy": "import re\nfrom datetime import date\n\n_MONTHS = {}\nfor _i, _name in enumerate(\n    [\"january\", \"february\", \"march\", \"april\", \"may\", \"june\", \"july\",\n     \"august\", \"september\", \"october\", \"november\", \"december\"], 1):\n    _MONTHS[_name] = _i\n    _MONTHS[_name[:3]] = _i\n_MONTHS[\"sept\"] = 9\n\n# Optional time of day after the date, e.g. \" 09:30\", \"T09:30:15\", \", 9:30 pm\".\n_TIME = r\"(?:,?(?:\\s+|T)\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\s*[AaPp]\\.?[Mm]\\.?)?)?\"\n_SEP = r\"\\s*[:\\-]\\s*(.*?)\\s*$\"\n\n_ISO = re.compile(\n    r\"^\\s*(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})\" + _TIME + _SEP\n)\n_DMY = re.compile(\n    r\"^\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s+([A-Za-z]+)\\.?,?\\s+(\\d{4})\" + _TIME + _SEP,\n    re.IGNORECASE,\n)\n_MDY = re.compile(\n    r\"^\\s*([A-Za-z]+)\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\" + _TIME + _SEP,\n    re.IGNORECASE,\n)\n\n\ndef _make_date(year, month, day):\n    try:\n        return date(int(year), int(month), int(day))\n    except (TypeError, ValueError):\n        return None\n\n\ndef _parse(line):\n    \"\"\"Return (date, note_text) for a dated line, or None.\"\"\"\n    m = _ISO.match(line)\n    if m:\n        d = _make_date(m.group(1), m.group(2), m.group(3))\n        return (d, m.group(4)) if d else None\n\n    m = _DMY.match(line)\n    if m:\n        mon = _MONTHS.get(m.group(2).lower())\n        if mon:\n            d = _make_date(m.group(3), mon, m.group(1))\n            return (d, m.group(4)) if d else None\n\n    m = _MDY.match(line)\n    if m:\n        mon = _MONTHS.get(m.group(1).lower())\n        if mon:\n            d = _make_date(m.group(3), mon, m.group(2))\n            return (d, m.group(4)) if d else None\n\n    return None\n\n\nclass _NoteList:\n    \"\"\"Ordered notes, deduplicated ignoring case and whitespace; keeps first spelling.\"\"\"\n\n    def __init__(self):\n        self.items = []\n        self._seen = set()\n\n    def add(self, raw):\n        note = \" \".join(raw.split())\n        if not note:\n            return\n        key = note.casefold()\n        if key not in self._seen:\n            self._seen.add(key)\n            self.items.append(note)\n\n\ndef tidy(text: str) -> str:\n    notes = {}\n    undated = _NoteList()\n\n    for line in text.splitlines():\n        if not line.strip():\n            continue\n        parsed = _parse(line)\n        if parsed is None:\n            undated.add(line)\n            continue\n        day, raw = parsed\n        notes.setdefault(day, _NoteList()).add(raw)\n\n    out = []\n    for day in sorted(notes):\n        items = notes[day].items\n        if not items:\n            continue\n        out.append(f\"## {day.isoformat()}\")\n        out.extend(f\"- {n}\" for n in items)\n    if undated.items:\n        out.append(\"## undated\")\n        out.extend(f\"- {n}\" for n in undated.items)\n    return \"\".join(f\"{line}\\n\" for line in out)\n"
+  },
+  "hand": {},
+  "why": "fork 3 of tidy_notes v5 by claude-opus-5-5",
+  "n": 33,
+  "prev": "6486d3a7a72d2ae86abb142da8618e161df491a51fad9dae5d5393081952171a",
+  "hash": "461441a867cabf2356345718d3bbfc0a6e1cfae718bbcfb6fa69fde13e28ce13"
+ },
+ {
+  "kind": "result",
+  "job": "tidy_notes/fork-3",
+  "step": "tidy",
+  "key": "07224ca2cacf2b13661a852d8cf2701bbef40b97fe3c8ea85fe420fb4bb6d5ba",
+  "by": "461441a867cabf2356345718d3bbfc0a6e1cfae718bbcfb6fa69fde13e28ce13",
+  "n": 34,
+  "prev": "461441a867cabf2356345718d3bbfc0a6e1cfae718bbcfb6fa69fde13e28ce13",
+  "hash": "79a71cef04807e67dde8a760784eab50a310f179b45f0f366f91a3290baee996"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes/fork-3",
+  "version": 1,
+  "action_hash": "461441a867cabf2356345718d3bbfc0a6e1cfae718bbcfb6fa69fde13e28ce13",
+  "set": "all",
+  "passed": 12,
+  "of": 12,
+  "failed": [],
+  "model": "claude-opus-5-5",
+  "seconds": 18.4,
+  "bytes": 2727,
+  "n": 35,
+  "prev": "79a71cef04807e67dde8a760784eab50a310f179b45f0f366f91a3290baee996",
+  "hash": "fd3ca2782d7022d3eb065f0290b0c78f4dc75cfcfd0d139492441990df368468"
+ },
+ {
+  "kind": "controller",
+  "job": "tidy_notes",
+  "version": 6,
+  "actions": {
+   "tidy": "import re\nfrom collections import defaultdict\nfrom datetime import date\n\n_SEP = r\"(?:\\s+\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\s*[AaPp][Mm])?)?\\s*[:\\-]\\s*(.*?)\\s*$\"\n\n_ISO = re.compile(r\"^\\s*(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})\" + _SEP)\n_DMY = re.compile(\n    r\"^\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s+([A-Za-z]+)\\.?,?\\s+(\\d{4})\" + _SEP\n)\n_MDY = re.compile(\n    r\"^\\s*([A-Za-z]+)\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\" + _SEP\n)\n\n_MONTHS = {}\nfor _i, _name in enumerate(\n    [\"january\", \"february\", \"march\", \"april\", \"may\", \"june\", \"july\",\n     \"august\", \"september\", \"october\", \"november\", \"december\"], 1):\n    _MONTHS[_name] = _i\n    _MONTHS[_name[:3]] = _i\n_MONTHS[\"sept\"] = 9\n\n\ndef _make(y, m, d):\n    try:\n        return date(int(y), int(m), int(d))\n    except ValueError:\n        return None\n\n\ndef _parse(line):\n    \"\"\"Return (date, note) or None if the line has no valid leading date.\"\"\"\n    m = _ISO.match(line)\n    if m:\n        d = _make(m.group(1), m.group(2), m.group(3))\n        return (d, m.group(4)) if d else None\n    m = _DMY.match(line)\n    if m:\n        mon = _MONTHS.get(m.group(2).lower())\n        if mon:\n            d = _make(m.group(3), mon, m.group(1))\n            return (d, m.group(4)) if d else None\n    m = _MDY.match(line)\n    if m:\n        mon = _MONTHS.get(m.group(1).lower())\n        if mon:\n            d = _make(m.group(3), mon, m.group(2))\n            return (d, m.group(4)) if d else None\n    return None\n\n\ndef _add(bucket, note):\n    \"\"\"Add note unless an equivalent (case/space-insensitive) one exists.\"\"\"\n    if note:\n        bucket.setdefault(note.casefold(), note)\n\n\ndef tidy(text: str) -> str:\n    notes = defaultdict(dict)\n    undated = {}\n    for line in text.splitlines():\n        if not line.strip():\n            continue\n        parsed = _parse(line)\n        if parsed is None:\n            _add(undated, \" \".join(line.split()))\n        else:\n            day, raw = parsed\n            _add(notes[day], \" \".join(raw.split()))\n\n    out = []\n    for day in sorted(notes):\n        if not notes[day]:\n            continue\n        out.append(f\"## {day.isoformat()}\")\n        out.extend(f\"- {n}\" for n in notes[day].values())\n    if undated:\n        out.append(\"## undated\")\n        out.extend(f\"- {n}\" for n in undated.values())\n    return \"\".join(f\"{line}\\n\" for line in out)\n"
+  },
+  "hand": {},
+  "why": "evolved: tidy_notes/fork-2 won 12 of 12 (claude-sonnet-5-5)",
+  "n": 36,
+  "prev": "fd3ca2782d7022d3eb065f0290b0c78f4dc75cfcfd0d139492441990df368468",
+  "hash": "d74fde477ad50fbde23fb581fd84f20264c9138120e39aa163e9358286636fda"
+ },
+ {
+  "kind": "result",
+  "job": "tidy_notes",
+  "step": "tidy",
+  "key": "66baa74a5518c3a80974a182bd26523a9d32924fba3326257281d4d238e76216",
+  "by": "d74fde477ad50fbde23fb581fd84f20264c9138120e39aa163e9358286636fda",
+  "n": 37,
+  "prev": "d74fde477ad50fbde23fb581fd84f20264c9138120e39aa163e9358286636fda",
+  "hash": "0f83f74fe7ff23d483598ef3dc9d3c558e3272e401686bca3175c0a2fb7fdf60"
+ },
+ {
+  "kind": "test",
+  "job": "tidy_notes",
+  "version": 6,
+  "action_hash": "d74fde477ad50fbde23fb581fd84f20264c9138120e39aa163e9358286636fda",
+  "set": "all",
+  "passed": 12,
+  "of": 12,
+  "failed": [],
+  "model": "winner re-run",
+  "n": 38,
+  "prev": "0f83f74fe7ff23d483598ef3dc9d3c558e3272e401686bca3175c0a2fb7fdf60",
+  "hash": "3a3dc49890929de5cc75f1d1621017479eba8545fa6f9282476a2b7ecc4049c2"
+ },
+ {
+  "kind": "proof",
+  "job": "tidy_notes",
+  "name": "evolve",
+  "parent_version": 5,
+  "forks": [
+   {
+    "fork": "tidy_notes/fork-1",
+    "model": "claude-haiku-5-5",
+    "passed": 12,
+    "of": 12,
+    "seconds": 17.6,
+    "bytes": 2318,
+    "version_hash": "01579fa9133fb731974ae1641ea4c7951a0138bb42ba33eebf4272563150512c"
+   },
+   {
+    "fork": "tidy_notes/fork-2",
+    "model": "claude-sonnet-5-5",
+    "passed": 12,
+    "of": 12,
+    "seconds": 11.1,
+    "bytes": 2299,
+    "version_hash": "eb5ce4afda0120fa9608fada8e93d9cc2ae65a50d4dcdb3ce0ea799dca9f41d5"
+   },
+   {
+    "fork": "tidy_notes/fork-3",
+    "model": "claude-opus-5-5",
+    "passed": 12,
+    "of": 12,
+    "seconds": 18.4,
+    "bytes": 2727,
+    "version_hash": "461441a867cabf2356345718d3bbfc0a6e1cfae718bbcfb6fa69fde13e28ce13"
+   }
+  ],
+  "winner": "tidy_notes/fork-2",
+  "new_version": 6,
+  "new_version_hash": "d74fde477ad50fbde23fb581fd84f20264c9138120e39aa163e9358286636fda",
+  "winner_passed": 12,
+  "of": 12,
+  "n": 39,
+  "prev": "3a3dc49890929de5cc75f1d1621017479eba8545fa6f9282476a2b7ecc4049c2",
+  "hash": "fe855d98000a61d8853badaa4a3bc8ae606310f0812b4f967265e9c505eb02e9"
+ }
+]
