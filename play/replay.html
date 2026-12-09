@@ -21,7 +21,7 @@ button.on{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}butt
 .ran{font:600 13px/1 system-ui,sans-serif;margin-top:4px}.ran.same{color:var(--ok)}.ran.diff{color:var(--bad)}
 .verdict{font:700 18px/1.3 system-ui,sans-serif}.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}.verdict+p{margin:6px 0 0;color:var(--soft)}
 .chain{display:flex;flex-direction:column;gap:6px}.fr{font:13px/1.35 ui-monospace,Menlo,monospace;padding:7px 9px;border-radius:8px;border:1px solid var(--rule)}
-.fr.controller{border-color:var(--accent)}.fr.result{border-color:var(--ok)}.fr.reopen,.fr.routine{border-color:var(--bad)}.fr b{font-family:system-ui,sans-serif}
+.fr.controller{border-color:var(--accent)}.fr.result{border-color:var(--ok)}.fr.reopen,.fr.routine,.fr.failure{border-color:var(--bad)}.fr b{font-family:system-ui,sans-serif}
 .fr .h{color:var(--soft)}
 </style>
 </head>
@@ -52,13 +52,14 @@ const STEPS = [
   { k: "routine", t: "6. Close out with a routine", s: "Four steps kept as data.", go: async () => { const r = await CF.routine(C, "close out", ROUTINE, act); return [r.done ? "Routine done" : "Stopped at " + r.stoppedAt, "Ran " + r.ran.join(", ") + ". " + (r.done ? "" : "It stops at the first failure. The next run starts at that step.")]; } },
   { k: "fix", t: "7. Run the job, then the routine again", s: "Only the changed action runs again. The routine starts where it stopped.", go: async () => { const r = await CF.run(C, N); const t = await CF.routine(C, "close out", ROUTINE, act); return [t.done ? "Routine resumed and finished" : "Stopped at " + t.stoppedAt, "The job reran only " + r.ran.join(", ") + ". The routine ran " + t.ran.join(", ") + ". It started at the step where it stopped."]; } },
   { k: "replay", t: "8. Replay version 4", s: "The controller as it was.", go: async () => { const h = CF.history(C, N), v = CF.controllerAt(C, N, h[3].n), ok = await CF.chainOk(C); return ["Version 4: summary was “" + v.actions.summary + "”", h.length + " versions read off the chain. Chain check: " + (ok.ok ? "unbroken, " + ok.frames + " frames" : "broken at " + ok.at) + "."]; } },
+  { k: "living", t: "9. Change the world: a static copy against the controller", s: "A check changes. Each one runs against it.", go: async () => { const frozen = CF.snapshot(C, N), world = { tidy: "sort the notes by date, drop blank lines and remove copies", summary: CF.controllerAt(C, N).actions.summary }; const a = CF.meets(frozen, world), h = await CF.heal(C, N, world), b = CF.meets(CF.controllerAt(C, N).actions, world); return ["Static copy: " + (a.ok ? "passes" : "fails at " + a.failing.join(", ")) + " · Controller v" + h.frame.version + ": " + (b.ok ? "passes" : "fails"), "The check for tidy now also removes copies. The static copy stays as it was, so it fails. The controller seals the failure, and the failure makes its next version. That version passes."]; } },
 ];
 let next = 0;
 function draw() {
   $("steps").innerHTML = STEPS.map((x, i) => `<button data-i="${i}" ${i !== next ? "disabled" : ""} class="${i < next ? "on" : ""}">${x.t}<small>${x.s}</small></button>`).join("");
   const ctl = CF.controllerAt(C, N);
   $("ctl").innerHTML = ctl ? `<div class="turn"><div class="asked">Version ${ctl.version} · ${ctl.hash.slice(0, 12)}</div>${Object.entries(ctl.actions).map(([a, w]) => `<div class="said">action <b>${esc(a)}</b>: ${esc(w)}</div>`).join("")}${Object.keys(ctl.hand).map(a => `<div class="ran diff">by hand: ${esc(a)}</div>`).join("")}</div>` : "<p>No controller yet.</p>";
-  $("chain").innerHTML = [...C.frames].reverse().map(f => `<div class="fr ${f.kind}"><b>#${f.n} ${f.kind}</b> ${f.kind === "controller" ? "v" + f.version + " · " + esc(f.why) : esc(f.action || f.name)}${f.kind === "routine" ? " · at step " + (f.at + 1) : ""}<div class="h">${f.hash.slice(0, 16)} ← ${f.prev.slice(0, 16)}</div></div>`).join("");
+  $("chain").innerHTML = [...C.frames].reverse().map(f => `<div class="fr ${f.kind}"><b>#${f.n} ${f.kind}</b> ${f.kind === "controller" ? "v" + f.version + " · " + esc(f.why) : esc(f.action || (f.failing ? f.failing.join(", ") : f.name))}${f.kind === "routine" ? " · at step " + (f.at + 1) : ""}<div class="h">${f.hash.slice(0, 16)} ← ${f.prev.slice(0, 16)}</div></div>`).join("");
   document.body.dataset.step = next; document.body.dataset.frames = C.frames.length;
 }
 $("steps").addEventListener("click", async e => { const b = e.target.closest("button"); if (!b || +b.dataset.i !== next) return;

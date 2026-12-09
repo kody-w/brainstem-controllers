@@ -105,7 +105,7 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
   <p class="meta">KodySI · 2026-12-09.</p>
 </header>
 
-<p class="summary"><b>In one sentence:</b> a controller is an agent file that is also a rapp frame, so the pipeline that makes and changes frames also makes and changes skills. <b>What follows:</b> the frame runs through one chat door, so history, replay, resume, sharing, tests and upgrades come with the form, not as features that we build.</p>
+<p class="summary"><b>In one sentence:</b> a controller is an agent file that is also a rapp frame, so the pipeline that makes and changes frames also makes and changes skills. <b>What follows:</b> the frame runs through one chat door, so history, replay, resume, sharing, tests and upgrades come with the form, not as features that we build. <b>Over iterations:</b> a controller is a living hologram, not a static template. Each run feeds its next version.</p>
 
 <section class="short">
   <h2 id="short">The short version</h2>
@@ -114,6 +114,7 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
     <li id="short-it-is-memory-you-can-run"><b>It is memory you can run.</b> Other systems keep work as notes, embeddings or logs. They must rebuild the work from that memory. A controller keeps the work as the work. To recall it, you call it.</li>
     <li id="short-the-medium-is-the-messag"><b>The medium is the message.</b> The properties come from the form: a runnable file with a fingerprint, in a chain, reached only by chat. We did not write them as features.</li>
     <li id="short-what-we-get-for-free-oth"><b>What we get for free, others must earn.</b> This includes versioning, replay, resume, sharing, tests, provenance and upgrades. Section 3 names the piece that another stack must build for each one.</li>
+    <li id="short-living"><b>It lives over iterations.</b> A typical saved routine is a static template. It is right on the day someone writes it, then it breaks. A controller changes itself toward its tests after each run. Section 4 shows its full lifecycle.</li>
     <li id="short-the-habit-that-feeds-it"><b>The habit that feeds it.</b> Write the controller first. Do a step by hand one time, then lock it as an action. Ask the controllers what exists. Repair a controller that fails. Do not go around it.</li>
   </ul>
 </section>
@@ -169,7 +170,24 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
 </table></div>
 <p>This table has a limit. "Free" means that you do not build or run an extra system. It does not mean that there is no cost. You must still write the controller well and give it good tests. Each call goes through a model, and the model can miss.</p>
 
-<h2 id="prior-art">4&nbsp;·&nbsp;Prior art, and the lesson each one paid for</h2>
+<h2 id="living">4&nbsp;·&nbsp;Over iterations: a living hologram, not a static template</h2>
+<p id="living-static">In most agent tools, a routine or a workflow is a static template. It is correct on the day that someone writes it. Then the world changes, and the template breaks. Someone must see the failure and edit the template by hand. Until then, it fails again on each run.</p>
+<p id="living-hologram">A controller is a living hologram, as in <a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a> <a href="#ref-2">[2]</a>. The record of each run feeds the next change. A failure becomes a sealed frame, and that frame drives a new version. Thus the controller changes itself toward its tests. Each version stays in the chain, so nothing that it learned is lost.</p>
+<h3 id="lifecycle">4.1 The lifecycle, from first step to retirement</h3>
+<div class="tw"><table>
+<tr><th>Stage</th><th>What the controller keeps (wisdom)</th><th>How you call on it</th></tr>
+<tr id="lifecycle-born"><td>Born</td><td>A step that someone tried one time by hand, kept as a record.</td><td>Ask what was tried. The record says what is not yet an action.</td></tr>
+<tr id="lifecycle-locked"><td>Locked</td><td>Actions and tests. They state the intent before the work starts.</td><td>Call an action by chat. The whole job is one call.</td></tr>
+<tr id="lifecycle-run"><td>Run</td><td>Sealed results, each with the fingerprint of its proof.</td><td>Run again. It skips what is proved and does only the rest.</td></tr>
+<tr id="lifecycle-heal"><td>Heal</td><td>A failure, sealed as a frame, and the change that it caused.</td><td>Ask why a version exists. The failure that made it answers.</td></tr>
+<tr id="lifecycle-mutate"><td>Mutate</td><td>Improvements from a newer model. The upgrade is free.</td><td>Call the newest version, or replay an older one.</td></tr>
+<tr id="lifecycle-reopen"><td>Reopen</td><td>A result that someone reopened on purpose, with a written reason.</td><td>The next run does that result again. The reason stays in the chain.</td></tr>
+<tr id="lifecycle-retire"><td>Retire</td><td>An alias to its successor. Nobody deletes it.</td><td>Old calls still work. Its chain stays open to replay and to questions.</td></tr>
+</table></div>
+<h3 id="wisdom">4.2 The wisdom layer</h3>
+<p id="wisdom-layer">The chain holds every version and every result of a controller. Together they are lessons that you can call, not notes that you must read. We call this the wisdom layer of AI. A static template keeps only its last text. A controller keeps the reason for each change, and it can still do each thing that it learned.</p>
+
+<h2 id="prior-art">5&nbsp;·&nbsp;Prior art, and the lesson each one paid for</h2>
 <table>
 <tr><th>Who</th><th>The lesson</th><th>Here</th></tr>
 <tr id="prior-art-mcluhan-5"><td>McLuhan <a href="#ref-5">[5]</a></td><td>The medium has more effect than the content.</td><td>The form of the memory gives the properties.</td></tr>
@@ -182,18 +200,24 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
 </table>
 <p>We claim only the combination. The agent file is the frame that the pipeline changes. It runs through one chat door. Thus memory and work are the same object.</p>
 
-<h2 id="example">5&nbsp;·&nbsp;One worked example: a controller frame in the pipeline</h2>
-<p>An AI improves a piece of software overnight, in rounds. At the end of each night, it must do six steps. It checks the load, takes a baseline, releases, records what closed, verifies, and says where to start next. On the first nights, an AI did this close-out by hand. Then a controller locked it in. The close-out became a routine: a list of steps, kept as data. The routine stops at the first failure and starts again at that step. When the routine learned something, the pipeline changed the controller and sealed the new version.</p>
-<p>These counts come from the records of one such run. 12 improvement rounds closed 48 gaps. A verify found that 7 of the 29 checks that proved earlier closures had changed. The AI proved those 7 again, and then verify passed 29 of 29. Nine releases done by hand became one routine. Three hand mistakes during cross-checks became guarded actions. Each one is a change to the frame. The first mistake was a file pattern that copied nothing and looked like a pass. The second was a quirk in how a shell read a path. The third was a change that no one committed. This paper does not publish the records.</p>
+<h2 id="example">6&nbsp;·&nbsp;One worked example: what a controller gains over many nights</h2>
+<p id="example-job">An AI improves a piece of software overnight, in rounds. At the end of each night, it does six steps. It checks the load, takes a baseline, releases, records what closed, verifies, and says where to start next. On the first nights, an AI did this close-out by hand. Then a controller locked it in as a routine: a list of steps, kept as data. The routine stops at the first failure and starts again at that step.</p>
+<p id="example-gains">The controller then improved from night to night. These counts come from the records of one such run, with 12 improvement rounds that closed 48 gaps:</p>
+<ul>
+  <li id="example-guards"><b>Three hand mistakes became guards.</b> During cross-checks, a file pattern copied nothing and looked like a pass. A shell read a path in an unexpected way. A change was not committed. Each mistake became a guarded action, as a new version of the frame.</li>
+  <li id="example-stale"><b>Stale proofs were found and proved again.</b> A verify found that 7 of the 29 checks that proved earlier closures had changed. The AI proved those 7 again, and then verify passed 29 of 29.</li>
+  <li id="example-releases"><b>Hand work became one routine.</b> Nine releases done by hand became one routine.</li>
+</ul>
+<p id="example-static">A static template from the first night would keep all three faults. It would not guard against the three mistakes. It would trust the 7 stale proofs. Each release would still need a person. This paper does not publish the records.</p>
 <details><summary>Details: how resume and verify use fingerprints</summary>
 <p>A seal keeps the SHA-256 fingerprint of the check that proved the result. The next run skips a sealed result only if the fingerprint of that check is the same. This is the lesson of Nix and of build caches that use content as the key <a href="#ref-10">[10]</a>. To reopen a sealed result, you must ask for it and give a written reason. The pipeline seals the reason too.</p>
 </details>
 
-<h2 id="practice">6&nbsp;·&nbsp;Reduction to practice</h2>
-<p><b>The proof.</b> <a href="play/replay.html">One page</a> runs with no network. On it, you do a step by hand and the controller frame comes into existence. Then you lock the step, run the job in one call, and run it again. The second run skips everything. Then you change one action. The page adds a fingerprint and a link in the chain for each change. Verify asks for re-proof. A routine stops at the failed step and starts again there. The page has no code for history, replay or resume. They come from the frame. The fingerprints are real SHA-256. <code>node scripts/check.mjs</code> runs the same engine and the repository checks.</p>
+<h2 id="practice">7&nbsp;·&nbsp;Reduction to practice</h2>
+<p><b>The proof.</b> <a href="play/replay.html">One page</a> runs with no network. On it, you do a step by hand and the controller frame comes into existence. Then you lock the step, run the job in one call, and run it again. The second run skips everything. Then you change one action. The page adds a fingerprint and a link in the chain for each change. Verify asks for re-proof. A routine stops at the failed step and starts again there. In step 9, a check changes. A static copy of the routine fails, but the next version of the controller passes. The page has no code for history, replay or resume. They come from the frame. The fingerprints are real SHA-256. <code>node scripts/check.mjs</code> runs the same engine and the repository checks.</p>
 <p><b>The example controller.</b> <a href="controller/climb_controller_agent.py">One agent file</a> in standard-library Python keeps all its memory in one chain of frames. Its actions are <code>by_hand</code>, <code>lock</code>, <code>run</code>, <code>verify</code>, <code>history</code>, <code>replay</code>, <code>reopen</code>, <code>routine</code> and <code>status</code>. Put it in the agent folder of any Brainstem and ask for it by chat. <a href="controller/test_controller.py">Its tests</a> are in the same folder.</p>
 
-<h2 id="alien">7&nbsp;·&nbsp;More impressive, more alien</h2>
+<h2 id="alien">8&nbsp;·&nbsp;More impressive, more alien</h2>
 <p>This list shows what a runnable frame makes possible. A <span class="tag shown">shown</span> mark means that the proof in this paper does it. A <span class="tag">not yet shown</span> mark means that it is a design only.</p>
 <ol class="alien">
 <li id="alien-1"><b>You can still call each job that an AI did.</b> <span class="tag shown">shown</span><br>Memory kept as notes must become work again. Memory kept as work is a call.</li>
@@ -205,9 +229,11 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
 <li id="alien-7"><b>A mistake that an AI makes one time becomes a guard for the next time.</b> <span class="tag shown">shown</span> (in the worked example)<br>Without a frame to change, the repair stays in one chat. The same mistake occurs again.</li>
 <li id="alien-8"><b>A person changes a routine with one added line.</b> <span class="tag shown">shown</span><br>When steps are code, a change needs a programmer. When a routine is a frame of steps, a change needs one sentence.</li>
 <li id="alien-9"><b>A skill moves between machines and Brainstems with no change.</b> <span class="tag">not yet shown</span><br>A thing with more than one door is tied to its host. A file whose only contract is chat is not.</li>
+<li id="alien-10"><b>The wisdom of a retired controller stays callable.</b> <span class="tag">not yet shown</span><br>A deleted template takes its lessons with it. A retired controller is an alias, and its chain stays.</li>
+<li id="alien-11"><b>A controller learns from its own failures without a person editing it.</b> <span class="tag shown">shown</span> (proof step 9)<br>A static template changes only when a person edits it. A controller seals the failure, and the failure makes the next version.</li>
 </ol>
 
-<h2 id="limitations">8&nbsp;·&nbsp;Limitations</h2>
+<h2 id="limitations">9&nbsp;·&nbsp;Limitations</h2>
 <ul>
   <li id="limitations-the-live-records-are-not"><b>The live records are not public.</b> A reader can run only the proof and the example controller again.</li>
   <li id="limitations-free-does-not-mean-no-co"><b>Free does not mean no cost.</b> The properties need no extra system. But a controller is only as good as its tests.</li>
@@ -216,10 +242,10 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
   <li id="limitations-one-set-of-agents-one-ma"><b>One set of agents, one machine.</b> No other team uses the pattern at scale yet.</li>
 </ul>
 
-<h2 id="conclusion">9&nbsp;·&nbsp;Conclusion</h2>
+<h2 id="conclusion">10&nbsp;·&nbsp;Conclusion</h2>
 <p>Frame Chains made history possible to verify. Living Holograms made history possible to steer. Thought Contracts made abilities into plain files. Working Sets checked a run by what ran. The Brainstem Controller Pattern completes the loop: the ability is the frame. The pipeline that keeps our records now also keeps our skills. These skills run. Thus our memory is a thing that we call, not a thing that we search. The medium is the message.</p>
 
-<h2 id="references">10&nbsp;·&nbsp;References</h2>
+<h2 id="references">11&nbsp;·&nbsp;References</h2>
 <ol class="refs">
   <li id="ref-1">K. Wildfeuer. <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a>. RapterBox LLC, 2026.</li>
   <li id="ref-2">K. Wildfeuer. <a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a>. RapterBox LLC, 2026.</li>

@@ -50,6 +50,18 @@ const D = structuredClone(C); D.frames[1].actions = { tidy: "something else" };
 check("changing an old version of the controller breaks the chain at that frame", (await CF.chainOk(D)).at === 2);
 check("fingerprints are real SHA-256", (await CF.sha("abc")) === "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
 
+// over iterations: a static copy stays brittle, the controller heals itself toward the world
+const L2 = CF.chain();
+await CF.create(L2, "close", { release: "tag and push", verify: "verify 29 proofs" });
+const frozen = CF.snapshot(L2, "close");
+const world = { release: "tag, push and check the remote matches", verify: "verify 29 proofs" };
+check("after a check changes, a static copy of the routine fails", !CF.meets(frozen, world).ok && CF.meets(frozen, world).failing.join() === "release");
+const hl = await CF.heal(L2, "close", world);
+check("the controller seals the failure and its next version passes", hl.healed.join() === "release" && CF.meets(CF.controllerAt(L2, "close").actions, world).ok && L2.frames.some(f => f.kind === "failure"));
+check("the static copy still fails: nothing changes it", !CF.meets(frozen, world).ok);
+check("the old version stays callable after the heal", CF.controllerAt(L2, "close", 1).actions.release === "tag and push" && (await CF.chainOk(L2)).ok);
+check("healing when nothing fails adds no frame", (await CF.heal(L2, "close", world)).frame === null);
+
 // --- the repository ---
 const files = []; (function walk(d) { for (const f of readdirSync(d)) { if (f === ".git" || f === "node_modules") continue; const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(p); } })(ROOT);
 const SERIES = ["https://kody-w.github.io/frame-chains/paper.html", "https://kody-w.github.io/living-holograms/paper.html",

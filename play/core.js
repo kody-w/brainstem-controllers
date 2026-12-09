@@ -87,6 +87,21 @@ const CF = (() => {
     await append(C, { kind: "routine", name, steps, at: steps.length, finished: true });
     return { done: true, ran };
   }
-  return { sha, chain, chainOk, controllerAt, history, mutate, create, byHand, lock, run, verify, reopen, routine };
+  // A static template is a frozen copy of the actions. The world is what each action must do now.
+  const snapshot = (C, name) => ({ ...controllerAt(C, name).actions });
+  function meets(actions, world) {
+    const failing = Object.keys(world).filter(a => actions[a] !== world[a]).sort();
+    return { ok: !failing.length, failing };
+  }
+  // heal: the failure is sealed as a frame, and the failure itself drives the next version of the controller.
+  async function heal(C, name, world) {
+    const m = meets(controllerAt(C, name).actions, world);
+    if (m.ok) return { healed: [], frame: null };
+    await append(C, { kind: "failure", name, failing: m.failing });
+    const change = Object.fromEntries(m.failing.map(a => [a, world[a]]));
+    const r = await mutate(C, name, { actions: change }, "healed: " + m.failing.join(", "));
+    return { healed: m.failing, frame: r.frame };
+  }
+  return { snapshot, meets, heal, sha, chain, chainOk, controllerAt, history, mutate, create, byHand, lock, run, verify, reopen, routine };
 })();
 if (typeof module !== "undefined") module.exports = CF;
