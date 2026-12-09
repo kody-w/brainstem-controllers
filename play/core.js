@@ -102,6 +102,14 @@ const CF = (() => {
     const r = await mutate(C, name, { actions: change }, "healed: " + m.failing.join(", "));
     return { healed: m.failing, frame: r.frame };
   }
-  return { snapshot, meets, heal, sha, chain, chainOk, controllerAt, history, mutate, create, byHand, lock, run, verify, reopen, routine };
+  // retro: add a new check today and replay the whole history. Each past result is judged by the version that made it.
+  function retro(C, name, check) {
+    const byHash = Object.fromEntries(C.frames.filter(f => f.kind === "controller").map(f => [f.hash, f]));
+    return C.frames.filter(f => f.kind === "result" && f.name === name).map(f => {
+      const v = byHash[f.by];
+      return { n: f.n, action: f.action, version: v.version, ok: !!check(f.action, v.actions[f.action]) };
+    });
+  }
+  return { retro, snapshot, meets, heal, sha, chain, chainOk, controllerAt, history, mutate, create, byHand, lock, run, verify, reopen, routine };
 })();
 if (typeof module !== "undefined") module.exports = CF;

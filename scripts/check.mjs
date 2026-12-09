@@ -62,6 +62,15 @@ check("the static copy still fails: nothing changes it", !CF.meets(frozen, world
 check("the old version stays callable after the heal", CF.controllerAt(L2, "close", 1).actions.release === "tag and push" && (await CF.chainOk(L2)).ok);
 check("healing when nothing fails adds no frame", (await CF.heal(L2, "close", world)).frame === null);
 
+// retroactive truth: a check added today judges every past result
+const L3 = CF.chain();
+await CF.create(L3, "notes", { summary: "write a five-line summary" }); await CF.run(L3, "notes");
+await CF.lock(L3, "notes", "summary", "write a three-line summary"); await CF.run(L3, "notes");
+const len3 = L3.frames.length;
+const past = CF.retro(L3, "notes", (a, text) => a !== "summary" || !/five-line/.test(text));
+check("a new check replayed over history names the past result that would now fail", past.length === 2 && past.filter(x => !x.ok).map(x => x.version).join() === "1" && past.find(x => x.ok).version === 2);
+check("replaying history with a new check adds nothing to the chain", L3.frames.length === len3);
+
 // --- the repository ---
 const files = []; (function walk(d) { for (const f of readdirSync(d)) { if (f === ".git" || f === "node_modules") continue; const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(p); } })(ROOT);
 const SERIES = ["https://kody-w.github.io/frame-chains/paper.html", "https://kody-w.github.io/living-holograms/paper.html",
